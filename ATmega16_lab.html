@@ -6,10 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <title>ATmega16 Lab</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2348484a'/%3E%3Cstop offset='1' stop-color='%231c1c1e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='30' height='30' rx='7' fill='url(%23g)'/%3E%3Crect x='10' y='6' width='10' height='18' rx='2' fill='%23636366'/%3E%3Cg fill='%23aeaeb2'%3E%3Crect x='6' y='8' width='3' height='2' rx='1'/%3E%3Crect x='6' y='12' width='3' height='2' rx='1'/%3E%3Crect x='6' y='16' width='3' height='2' rx='1'/%3E%3Crect x='6' y='20' width='3' height='2' rx='1'/%3E%3Crect x='21' y='8' width='3' height='2' rx='1'/%3E%3Crect x='21' y='12' width='3' height='2' rx='1'/%3E%3Crect x='21' y='16' width='3' height='2' rx='1'/%3E%3C/g%3E%3Crect x='21' y='20' width='3' height='2' rx='1' fill='%2330d158'/%3E%3C/svg%3E">
-<meta name="claude:search" content="A teaching tool for AVR register programming on the ATmega16, similar to a pinout and peripheral configurator. A grey 40-pin DIP chip shows assigned pins in green with their functions written beside them; each enabled peripheral such as timers, USART, SPI, TWI, ADC or watchdog opens in its own tab with settings, register bits and generated C code. Apple Liquid Glass interface: translucent glass panels with light-catching edges over a soft colourful backdrop, a floating glass toolbar and tab bar that refract the content beneath, iOS-style switches, a graphite chip, and a main.c tab. A Simple/Advanced switch lets the app pick register values for you.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="claude:search" content="ATmega16 Lab: a teaching tool for register programming on the ATmega16. Interactive pinout, peripheral settings, register bits and generated C code, in English or Croatian, light or dark.">
+
 <style>
 :root{color-scheme:light;
 --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
@@ -60,21 +58,18 @@ header::before,#tabs::before,#side::before,.canvas::before,.cols>div::before,.of
 header{position:fixed;top:10px;left:12px;right:12px;z-index:12;border-radius:22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px 8px 12px}
 .brand{display:flex;align-items:center;gap:10px;font-size:17px;margin-right:auto;letter-spacing:-.02em}
 .brand b{font-weight:600}.brand span{color:var(--mute)}
-.btn,header select,.modesw,.seg,.multi button,.pg button,.alt,.bit,.pins span,.tab .x,#pop .x{
+.btn,.modesw,.seg,.multi button,.pg button,.alt,.bit,.pins span,#pop .x{
  box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 .5px var(--edge),0 1px 2px -1px var(--shadow)}
 .btn{border:0;background:var(--card2);border-radius:980px;min-height:34px;padding:0 15px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;white-space:nowrap;flex:none;transition:transform .2s cubic-bezier(.3,1.5,.5,1),background .15s}
 a.btn{color:inherit;text-decoration:none}.btn:hover{background:var(--glass2)}.btn:disabled{opacity:.35;cursor:default}
 .btn:active:not(:disabled),.primary:active,.tab [role=tab]:active,.seg button:active,.modesw button:active,.multi button:active,.pg button:active,.alt:active{transform:scale(.95)}
 .ico{width:34px;padding:0;justify-content:center;font-size:17px}
 .tools{display:flex;gap:6px;flex:none}
-header select{border:0;background-color:var(--card2);border-radius:980px;min-height:34px;padding:0 12px;max-width:220px;font-size:14px}
-#fcpu{font-size:13px;font-family:var(--mono)}
 #issues{border:0;background:color-mix(in srgb,var(--err) 16%,transparent);color:var(--err);border-radius:980px;min-height:30px;padding:0 12px;font-size:13px;font-weight:600;box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--err) 30%,transparent)}
 #issues[hidden]{display:none}
 .primary{border:0;color:var(--oktx);border-radius:980px;min-height:34px;padding:0 18px;font-weight:600;font-size:14px;white-space:nowrap;
  background:var(--ok);box-shadow:none;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
-@media (max-width:1100px){.brand span{display:none}header select{max-width:160px}}
-@media (max-width:900px) and (min-width:761px){#fcpu{display:none}}
+@media (max-width:1100px){.brand span{display:none}}
 /* two-way toggles: one white thumb that slides under the chosen label with the same spring as the switches */
 .modesw{display:inline-flex;position:relative;isolation:isolate;background:var(--fill);border-radius:980px;padding:2px;gap:2px;flex:none;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);cursor:pointer}
 .modesw::before{content:"";position:absolute;top:2px;bottom:2px;left:0;width:var(--tw,0);transform:translateX(var(--tx,0));border-radius:980px;z-index:0;
@@ -97,10 +92,6 @@ header select{border:0;background-color:var(--card2);border-radius:980px;min-hei
 .tab.end{margin-left:auto}
 .tab [role=tab]{border:0;background:none;height:34px;padding:0 14px;color:var(--mute);font-weight:500;font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:7px;border-radius:980px;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
 .tab.sel [role=tab]{color:var(--ink);font-weight:600}
-.tab .st{width:7px;height:7px;border-radius:50%;background:var(--fill2);margin-left:13px;margin-right:-6px}
-.tab .st.on{background:var(--ok)}
-.tab .x{border:0;background:var(--card2);width:20px;height:20px;border-radius:50%;color:var(--mute);font-size:13px;line-height:1;margin:0 7px 0 -6px;display:grid;place-items:center}
-.tab .x:hover{background:var(--fill2);color:var(--ink)}
 .iss{width:7px;height:7px;border-radius:50%;background:var(--err);display:inline-block}
 
 /* ---------- Page ---------- */
@@ -166,7 +157,6 @@ input.sw:active::after{scale:1.18 1.1;background:rgba(255,255,255,.55);-webkit-b
 .field>label,.fl{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
 .hint{margin:6px 0 0;color:var(--mute);font-size:13px;line-height:1.45}
 .flrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.flrow label{font-size:13px;font-weight:600}
-.seg.mini{padding:2px;border-radius:9px}.seg.mini button{min-height:24px;padding:0 10px;font-size:12px;flex:none}
 .hint.txt{margin:-2px 0 16px}
 .seg{display:flex;flex-wrap:wrap;gap:2px;background:var(--fill);border-radius:12px;padding:2px;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
 .seg button{flex:1 1 auto;border:0;background:none;border-radius:10px;min-height:32px;padding:0 10px;color:var(--ink);font-size:13.5px;font-weight:500;transition:transform .2s cubic-bezier(.3,1.5,.5,1),background .2s}
@@ -179,14 +169,14 @@ input.sw:active::after{scale:1.18 1.1;background:rgba(255,255,255,.55);-webkit-b
 .seg.noanim::before,#tabs.noanim::after{transition:none}
 .seg button{position:relative;z-index:1}.tab{position:relative;z-index:1}
 .seg button[aria-pressed=true]{background:none;font-weight:600;box-shadow:none}
+.seg button:disabled{opacity:.32;cursor:default;transform:none}
 @media (prefers-reduced-motion:reduce){.seg::before,#tabs::after{transition:none}}
-select.in,.num input,.calc input,.gr input,.gr select,#pop input{width:100%;border:0;background-color:var(--well);border-radius:12px;min-height:38px;padding:0 12px;font-size:15px;box-shadow:inset 0 1px 2px rgba(0,0,0,.07),inset 0 0 0 .5px var(--edge)}
-select.in:focus,.num input:focus,.calc input:focus,.gr input:focus,.gr select:focus,#pop input:focus{outline:3px solid color-mix(in srgb,var(--acc) 50%,transparent);outline-offset:0}
+select.in,.num input,.gr input,.gr select,#pop input{width:100%;border:0;background-color:var(--well);border-radius:12px;min-height:38px;padding:0 12px;font-size:15px;box-shadow:inset 0 1px 2px rgba(0,0,0,.07),inset 0 0 0 .5px var(--edge)}
+select.in:focus,.num input:focus,.gr input:focus,.gr select:focus,#pop input:focus{outline:3px solid color-mix(in srgb,var(--acc) 50%,transparent);outline-offset:0}
 .gr input:disabled{opacity:.45}
-select.in,.gr select,header select{appearance:none;-webkit-appearance:none;padding-right:34px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='14' viewBox='0 0 10 14'%3E%3Cpath d='M1.5 5 5 1.5 8.5 5M1.5 9 5 12.5 8.5 9' fill='none' stroke='%2386868b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
-.num,.calc{display:flex;align-items:center;gap:8px}
+select.in,.gr select {appearance:none;-webkit-appearance:none;padding-right:34px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='14' viewBox='0 0 10 14'%3E%3Cpath d='M1.5 5 5 1.5 8.5 5M1.5 9 5 12.5 8.5 9' fill='none' stroke='%2386868b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+.num{display:flex;align-items:center;gap:8px}
 .num .u{color:var(--mute);font-size:14px;flex:none;min-width:14px}.num .seg{flex:none}.num .seg button{min-width:40px}
-.calc span{color:var(--mute);font-size:14px}
 .swrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;cursor:pointer;font-size:15px;border-bottom:.5px solid var(--line)}
 .swrow small{display:block;color:var(--mute);font-size:12px}
 h4{font-size:12px;font-weight:600;color:var(--mute);margin:22px 0 2px;letter-spacing:0}
@@ -239,10 +229,7 @@ section.out h3 .btn{margin-left:auto;min-height:30px;font-size:13px;letter-spaci
 .bit.one small{color:var(--oktx);opacity:.75}
 .bit.na{opacity:.35}
 .bit.rs{background:repeating-linear-gradient(135deg,transparent 0 4px,var(--fill) 4px 8px)}
-.bit.pk{outline:2px solid var(--ink);outline-offset:1px}
 .w16 .bit{min-height:38px;padding:3px 0;border-radius:8px}.w16 .bit span{font-size:13px}.w16 .bit small{font-size:9.5px}
-.bd{margin:8px 0 0;font-size:13.5px;background:var(--card2);border-radius:14px;padding:9px 12px;max-width:640px;box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 .5px var(--edge)}
-.bd b{font-family:var(--mono)}
 .snip{margin:0;background:var(--card2);border-radius:16px;padding:14px 16px;font-size:12.5px;line-height:1.6;overflow-x:auto;white-space:pre;box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 .5px var(--edge)}
 .cm{color:var(--cmc)}.pp2{color:var(--pp)}.kw{color:var(--kw);font-weight:600}.nu{color:var(--num)}.rg{color:var(--rgc);font-weight:600}.bt{color:var(--rgc)}
 .codep{max-width:1100px;margin:0 auto;padding:4px max(16px,3vw) 40px}
@@ -290,8 +277,8 @@ section.out h3 .btn{margin-left:auto;min-height:30px;font-size:13px;letter-spaci
  .pinv{grid-template-columns:minmax(0,1fr);height:auto;padding:0 8px 12px}
  #side{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0 6px;padding:4px 8px 12px}
  #side section{display:contents}#side h3{grid-column:1/-1;margin:12px 6px 2px}
- .canvas{min-height:520px}#chip{height:auto}
- .brand{font-size:16px}header select{max-width:none;flex:1 1 100%;order:9}
+ .canvas{min-height:520px;order:-1}#chip{height:auto}
+ .brand{font-size:16px}
  .ph h1{font-size:30px}.intro{font-size:15.5px}
  .cols>div{padding:18px 16px 20px}
 }
@@ -310,10 +297,6 @@ section.out h3 .btn{margin-left:auto;min-height:30px;font-size:13px;letter-spaci
 .pinfo p{margin:0;font-size:14px;color:var(--ink)}
 .pinfo .tl{display:grid;grid-template-columns:80px 1fr;gap:8px;margin-top:6px;font-size:13px;color:var(--mute)}
 .pinfo .tl span{font-weight:600;color:var(--ink)}
-#tip.wide{max-width:360px}
-#tip .tn{font-family:var(--sans);font-size:15px}
-#tip .tl{display:grid;grid-template-columns:72px 1fr;gap:8px;font-size:12.5px}
-#tip .tl span{color:var(--mute);font-weight:600}
 
 .ctop{display:flex;justify-content:center;padding:14px 14px 0;position:relative;z-index:1}
 .ctop .seg{flex:none;width:auto}.ctop .seg button{flex:none;padding:0 16px}
@@ -341,19 +324,19 @@ header,#tabs,#pop{border-radius:20px}
 .modesw{border-radius:12px}.modesw::before{border-radius:10px}.modesw button{border-radius:10px;min-height:32px}
 #tabs::after,.tab,.tab [role=tab]{border-radius:12px}
 .seg{border-radius:12px}.seg::before,.seg button{border-radius:10px}.seg button{min-height:32px}
-select.in,.num input,.calc input,.gr input,.gr select,#pop input,.ddb{border-radius:12px;min-height:36px}
+select.in,.num input,.gr input,.gr select,#pop input,.ddb{border-radius:12px;min-height:36px}
 .multi button,.pg button,.alt{border-radius:10px;min-height:36px}
 .bit,.w16 .bit{border-radius:10px}
-.met div,.bd,.snip,.notes code,.row,.nm{border-radius:12px}
+.met div,.snip,.notes code,.row,.nm{border-radius:12px}
 #tip,#toast,#iwarn .warn,#ddm,.ddo{border-radius:12px}.ddo{border-radius:10px}
 .pins span{border-radius:10px}
-#pop .x,.tab .x{border-radius:10px}
+#pop .x{border-radius:10px}
 
 /* ---------- Language and theme switches: fixed widths, so nothing moves when the language changes ---------- */
 .langsw button{width:40px;padding:0}.themesw button{width:38px;padding:0;display:grid;place-items:center}.viewsw button{min-width:90px}
 /* narrow windows: keep the header on one row, also when the issues pill appears */
-@media (min-width:761px) and (max-width:899px){#datasheet{width:36px;padding:0;justify-content:center}#datasheet span,.brand b{display:none}
- .langsw button{width:36px}.themesw button{width:34px}.viewsw button{min-width:80px}}
+@media (min-width:761px) and (max-width:979px){header{gap:6px}#datasheet{width:36px;padding:0;justify-content:center}#datasheet span,.brand b{display:none}
+ .langsw button{width:36px}.themesw button{width:34px}.viewsw button{min-width:76px}}
 
 /* ---------- Dark mode: same glass, green accent and shapes on black ---------- */
 :root[data-theme=dark]{color-scheme:dark;
@@ -378,6 +361,9 @@ select.in,.num input,.calc input,.gr input,.gr select,#pop input,.ddb{border-rad
 
  <div class="tools"><button class="btn ico" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
  <button class="btn ico" id="redo" title="Redo (Ctrl+Y)" aria-label="Redo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+ <button class="btn ico" id="openp" title="Open project" aria-label="Open project"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
+ <button class="btn ico" id="savep" title="Save project" aria-label="Save project"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg></button>
+ <input type="file" id="filep" accept=".json,application/json" hidden>
  <button class="btn ico" id="reset" title="Reset: start again with a blank chip" aria-label="Reset"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg></button></div>
  <a class="btn" id="datasheet" href="https://ww1.microchip.com/downloads/en/DeviceDoc/doc2466.pdf" target="_blank" rel="noopener noreferrer" title="Open the official ATmega16 datasheet (PDF, needs internet)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg><span>Datasheet</span></a>
 
@@ -398,6 +384,7 @@ select.in,.num input,.calc input,.gr input,.gr select,#pop input,.ddb{border-rad
 let LANG='en';try{if(localStorage.getItem('atmega16-lang')==='hr')LANG='hr'}catch(e){}
 const HR={
 /* header, tabs, sidebar */
+'Open project':'Otvori projekt','Save project':'Spremi projekt','Project opened':'Projekt je otvoren','The project could not be saved here':'Projekt se ovdje ne može spremiti','That file is not an ATmega16 Lab project':'Ta datoteka nije ATmega16 Lab projekt',
 'Undo':'Poništi','Undo (Ctrl+Z)':'Poništi (Ctrl+Z)','Redo':'Ponovi','Redo (Ctrl+Y)':'Ponovi (Ctrl+Y)','Reset: start again with a blank chip':'Reset: kreni ispočetka s praznim čipom',
 'Open the official ATmega16 datasheet (PDF, needs internet)':'Otvori službeni ATmega16 datasheet (PDF, treba internet)',
 'Theme':'Tema','Light mode':'Svijetla tema','Dark mode':'Tamna tema','View':'Prikaz','Hardware':'Hardver','Code':'Kod','Pinout and peripheral settings':'Raspored pinova i postavke periferija','The generated main.c':'Generirani main.c','Views':'Kartice',
@@ -561,8 +548,7 @@ const HRP=[
  ['OCR1A ({0}) is above TOP ({1}): compare A never happens.','OCR1A ({0}) je iznad TOP-a ({1}): compare A se nikad ne događa.'],['OCR1B ({0}) is above TOP ({1}): compare B never happens.','OCR1B ({0}) je iznad TOP-a ({1}): compare B se nikad ne događa.'],
  ['Baud error is {0} % — above about 2 % communication fails. Try another baud rate, double speed, or a crystal such as 7.3728 or 14.7456 MHz.','Pogreška baud ratea je {0} % — iznad približno 2 % komunikacija ne radi. Probaj drugi baud rate, dvostruku brzinu ili kristal poput 7.3728 ili 14.7456 MHz.'],
  ['Even the slowest SPI clock ({0}) is faster than {1}. Use a lower F_CPU.','I najsporiji SPI takt ({0}) brži je od {1}. Koristi niži F_CPU.'],
- ['{0} is too fast for a {1} CPU clock: the CPU must run at least 16× faster than SCL.','{0} je prebrzo za takt procesora {1}: procesor mora raditi barem 16× brže od SCL-a.'],
- ['TWBR = {0}. In master mode the datasheet asks for TWBR ≥ 10 — use a slower bus or a faster CPU clock.','TWBR = {0}. U master načinu datasheet traži TWBR ≥ 10 — koristi sporiju sabirnicu ili brži takt procesora.'],
+ ['{0} is too fast for a {1} CPU clock: the CPU must run at least 36× faster than SCL.','{0} je prebrzo za takt procesora {1}: procesor mora raditi barem 36× brže od SCL-a.'],
  ['The ADC clock is {0}. For full 10-bit accuracy keep it between 50 and 200 kHz.','ADC takt je {0}. Za punu 10-bitnu točnost drži ga između 50 i 200 kHz.'],
  ['The trigger source is off. Turn on {0}, or conversions never start.','Izvor okidanja je isključen. Uključi {0}, inače pretvorbe neće krenuti.'],
  ['Pin conflict on {0}: also used by {1}.','Konflikt na pinu {0}: koristi ga i {1}.'],
@@ -596,6 +582,8 @@ document.documentElement.lang=LANG;
 <script>
 {
 const $=s=>document.querySelector(s);
+/* pin labels end up in // comments of main.c: letters of any language, but nothing that could break the line */
+const cleanLabel=v=>String(v).replace(/[^\p{L}\p{N} _.+\-]/gu,'');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hex=(v,n=2)=>(v>>>0).toString(16).toUpperCase().padStart(n,'0');
 const cl=(v,a,b)=>Math.min(b,Math.max(a,Math.round(+v||0)));
@@ -793,10 +781,10 @@ function t8(n){const T2=n==='2',D=T2?D2:D0,pin=T2?'PD7':'PB3',P=pin[1],ddb='DD'+
   f.push({k:'cs',l:'Clock source (prescaler)',t:'sel',o:co,h:T2&&s.async?'The prescaler divides the 32.768 kHz crystal clock.':'The prescaler divides the CPU clock. Writing these bits is what starts the timer.'});
   if(s.mode!=='normal'||s.cmp||s.com!=='0')f.push({k:'ocr',l:`Compare value OCR${n}`,t:'num',min:0,max:255,h:s.mode==='ctc'?`TOP: the counter counts 0 … OCR${n}, then restarts.`:pwm?'Sets the duty cycle (0–255).':`A compare match happens when TCNT${n} equals this value.`});
   f.push({k:'com',l:`Output on OC${n} (${pin})`,t:'sel',o:pwm?COMP:COMN});
-  if(s.mode==='ctc'&&D[+s.cs])f.push({k:'target',l:`Find prescaler and OCR${n} for a frequency`,t:'calc'});
+
   f.push({t:'hr',l:'Interrupts'},{k:'cmp',l:`Compare match`,sub:`TIMER${n}_COMP_vect`,t:'sw'},{k:'ovf',l:`Overflow`,sub:`TIMER${n}_OVF_vect`,t:'sw'});
   return f;},
- calc(s,S){const r=findTop(clk(s,S),+s.target,D,255,'ctc');if(!r)return `${s.target} Hz cannot be reached with an 8-bit timer at this clock.`;s.cs=String(r.cs);s.ocr=r.top;return `Set clk/${D[r.cs]} and OCR${n} = ${r.top}: ${fmtHz(r.a)} (error ${pct(r.err)}).`;},
+
  build(s,o,S){const F=clk(s,S),cs=+s.cs,N=D[cs],m=s.mode,pwm=m==='fast'||m==='pc',com=+s.com,ocr=cl(s.ocr,0,255),TC='TCCR'+n;
   o.own('TIMSK',`OCIE${n} TOIE${n}`);
   const t=[];if(pwm)t.push('WGM'+n+'0');if(com&2)t.push('COM'+n+'1');if(com&1)t.push('COM'+n+'0');if(m==='ctc'||m==='fast')t.push('WGM'+n+'1');for(const b of [2,1,0])if(cs>>b&1)t.push('CS'+n+b);
@@ -857,6 +845,8 @@ function t8(n){const T2=n==='2',D=T2?D2:D0,pin=T2?'PD7':'PB3',P=pin[1],ddb='DD'+
   let b=null;D.forEach((N,cs)=>{if(!N)return;for(const [m,dv] of [['fast',256],['pc',510]]){const a=F/(N*dv),e=Math.abs(a-f)/f;if(!b||e<b.e-1e-12)b={m,cs,a,e};}});
   const d=clampPct(s.duty);
   Object.assign(s,{mode:b.m,cs:String(b.cs),ocr:cl(b.m==='fast'?Math.round(d*256)-1:Math.round(d*255),0,255),com:'2',cmp:0,ovf:0});
+  /* fast PWM cannot reach 0 % non-inverted (one tick stays high); inverted with OCR = TOP is constantly low */
+  if(!d&&b.m==='fast'){s.com='3';s.ocr=255;}
   M.push(['Target',fmtHz(f)],['Closest possible',fmtHz(b.a)],['Error',pct(b.e)]);
   if(b.e>0.1)W.push(`An 8-bit timer cannot make ${fmtHz(f)} at this clock; the closest is ${fmtHz(b.a)}. Use Timer1 for an exact PWM frequency.`);
   return {W,M};},
@@ -889,7 +879,7 @@ const PER=[
  sf:()=>[{k:'st',l:'JTAG interface',t:'seg',o:[['on','On (factory)'],['code','Off: use PC2–PC5 as I/O']],h:'JTAG is only needed for a hardware debugger. Turn it off to use PC2–PC5 as normal pins.'}],
  apply(s){if(s.st==='fuse')s.st='code';},
  fields:()=>[{k:'st',l:'JTAG interface',t:'seg',o:[['on','On (factory)'],['code','Off in code'],['fuse','Off by fuse']],h:'“Off in code” frees PC2–PC5 when your program starts. “Off by fuse” frees them permanently, but then you cannot debug over JTAG.'}],
- build(s,o){if(s.st==='code'){o.own('MCUCSR','JTD');o.x('MCUCSR',0x80,'(1 << JTD)','1st write of JTD');o.c('MCUCSR = (1 << JTD);','2nd write within 4 cycles: JTAG is off');o.note.push('The two writes must follow each other within 4 clock cycles — a safety feature, so JTAG cannot be switched off by accident.');}
+ build(s,o){if(s.st==='code'){o.own('MCUCSR','JTD');o.c('uint8_t mcucsr = MCUCSR | (1 << JTD);','keeps the reset flags and ISC2');o.x('MCUCSR',0x80,'mcucsr','1st write of JTD');o.c('MCUCSR = mcucsr;','2nd write within 4 cycles: JTAG is off');o.note.push('The two writes must follow each other within 4 clock cycles — a safety feature, so JTAG cannot be switched off by accident.');}
   if(s.st==='on')o.note.push('PC2–PC5 belong to JTAG. Using them as I/O will not work until JTAG is off.');
   if(s.st==='fuse')o.note.push('JTAGEN = 1 (unprogrammed) is now in the high fuse shown under Clock & fuses.');},
  pins:s=>s.st==='on'?[['PC2','TCK'],['PC3','TMS'],['PC4','TDO'],['PC5','TDI']]:[],
@@ -1006,6 +996,7 @@ const PER=[
   const top=r.top,cs=String(r.cs),a=F/(D0[r.cs]*(top+1))/(sq?2:1);
   if(pw){const A=s.chan.includes('A'),Bc=s.chan.includes('B'),oc=d=>cl(Math.round(clampPct(d)*(top+1))-1,0,top);
    Object.assign(s,{mode:'14',cs,icr:top,comA:A?'2':'0',comB:Bc?'2':'0',cmpa:0,cmpb:0,ovf:0,capt:0});if(A)s.ocra=oc(s.duty);if(Bc)s.ocrb=oc(s.dutyB);
+   if(A&&!clampPct(s.duty)){s.comA='3';s.ocra=top;}if(Bc&&!clampPct(s.dutyB)){s.comB='3';s.ocrb=top;}   /* real 0 %: see Timer0 */
    M.push(['Target',fmtHz(f)]);if(fit)M.push(['Error',pct(Math.abs(a-f)/f)]);M.push(['Duty-cycle steps',String(top+1)]);}
   else{Object.assign(s,{mode:'4',cs,ocra:top,comA:sq?'1':'0',comB:'0',cmpa:sq?0:1,cmpb:0,ovf:0,capt:0});M.push(['Target',sq||s.by==='f'?fmtHz(f):fmtT(1/f)]);if(fit)M.push(['Error',pct(Math.abs(a-f)/f)]);}
   return {W,M};},
@@ -1026,11 +1017,11 @@ const PER=[
   f.push({k:'comA',l:'Output A on OC1A (PD5)',t:'sel',o:I.pwm?(I.ts==='A'?[['0','Disconnected (normal I/O pin)'],['1','Toggle on match (50 % square wave)']]:COMP):COMN});
   if(s.comB!=='0'||s.cmpb)f.push({k:'ocrb',l:'OCR1B — compare B',t:'num',min:0,max:65535,h:I.pwm?'Duty cycle of OC1B.':'Compare match B happens when TCNT1 equals this value.'});
   f.push({k:'comB',l:'Output B on OC1B (PD4)',t:'sel',o:I.pwm?COMP:COMN});
-  if((I.ts==='A'||I.ts==='I')&&D0[+s.cs])f.push({k:'target',l:'Find prescaler and TOP for a frequency',t:'calc'});
+
   f.push({t:'hr',l:'Interrupts'},{k:'cmpa',l:'Compare match A',sub:'TIMER1_COMPA_vect',t:'sw'},{k:'cmpb',l:'Compare match B',sub:'TIMER1_COMPB_vect',t:'sw'},{k:'ovf',l:'Overflow',sub:'TIMER1_OVF_vect',t:'sw'},{k:'capt',l:'Input capture on ICP1 (PD6)',sub:'TIMER1_CAPT_vect',t:'sw'});
   if(s.capt)f.push({k:'ices',l:'Capture on',t:'seg',o:[['0','Falling edge'],['1','Rising edge']]},{k:'icnc',l:'Noise canceler',sub:'4-sample filter on ICP1',t:'sw'});
   return f;},
- calc(s,S){const I=t1i(s),r=findTop(fcpu(S),+s.target,D0,65535,I.kind==='pc'||I.kind==='pfc'?'pc':'ctc');if(!r)return `${s.target} Hz cannot be reached at this clock.`;s.cs=String(r.cs);if(I.ts==='A')s.ocra=r.top;else s.icr=r.top;return `Set clk/${D0[r.cs]} and ${I.ts==='A'?'OCR1A':'ICR1'} = ${r.top}: ${fmtHz(r.a)} (error ${pct(r.err)}).`;},
+
  build(s,o,S){const F=fcpu(S),cs=+s.cs,N=D0[cs],I=t1i(s),{m,name,kind,ts,top,pwm}=I,ca=+s.comA,cb=+s.comB,A=cl(s.ocra,0,65535),Bv=cl(s.ocrb,0,65535),icr=cl(s.icr,0,65535);
   o.own('TIMSK','TICIE1 OCIE1A OCIE1B TOIE1');
   const ta=[],tb=[];if(ca&2)ta.push('COM1A1');if(ca&1)ta.push('COM1A0');if(cb&2)ta.push('COM1B1');if(cb&1)ta.push('COM1B0');if(m&2)ta.push('WGM11');if(m&1)ta.push('WGM10');
@@ -1050,7 +1041,7 @@ const PER=[
   if(s.cmpa)o.isr('TIMER1_COMPA_vect',[['',`compare match A${ev}`],toggleHint(S)]);
   if(s.cmpb)o.isr('TIMER1_COMPB_vect',[['',`compare match B${ev}`]]);
   if(s.ovf)o.isr('TIMER1_OVF_vect',[['',`overflow${ev}`]]);
-  if(s.capt)o.isr('TIMER1_CAPT_vect',[['uint16_t stamp = ICR1;','TCNT1 value at the moment of the edge']]);
+  if(s.capt)o.isr('TIMER1_CAPT_vect',[['uint16_t stamp = ICR1;','TCNT1 value at the moment of the edge'],['(void)stamp;','use the value here']]);
   o.met.push(['Timer clock',N?fmtHz(F/N):'external'],['TOP',String(top)]);
   if(N){if(kind==='normal')o.met.push(['Overflow every',fmtT(per)],['Overflow rate',fmtHz(1/per)]);
    else if(kind==='ctc'){o.met.push(['Match every',fmtT(per)],['Match rate',fmtHz(1/per)]);if(ca===1||cb===1)o.met.push(['Square wave',fmtHz(1/per/2)]);}
@@ -1101,7 +1092,7 @@ const PER=[
    else{o.proto.push('char uart_getc(void);');o.help.push('char uart_getc(void)','{','    while (!(UCSRA & (1 << RXC))) { }       // wait until a byte arrives','    return UDR;                             // reading UDR clears RXC','}','');
     if(tx)o.loop.push(['// uart_putc(uart_getc());','echo: wait for a byte, send it back']);}}
   if(o.help.length&&o.help[o.help.length-1]==='')o.help.pop();
-  if(rx&&s.rxi)o.isr('USART_RXC_vect',[['uint8_t data = UDR;','read the byte (this clears RXC)'],tx&&nb<9?['// uart_putc(data);','e.g. echo it back']:['','']].filter(x=>x[0]||x[1]));
+  if(rx&&s.rxi)o.isr('USART_RXC_vect',[['uint8_t data = UDR;','read the byte (this clears RXC)'],['(void)data;','use the byte here'],tx&&nb<9?['// uart_putc(data);','e.g. echo it back']:['','']].filter(x=>x[0]||x[1]));
   if(tx&&s.txi)o.isr('USART_TXC_vect',[['','the last byte has left the TXD pin']]);
   if(tx&&s.udri)o.isr('USART_UDRE_vect',[['','UDR is empty: load the next byte with UDR = ...'],['UCSRB &= ~(1 << UDRIE);','when nothing is left to send, switch this interrupt off']]);
   o.met.push(['UBRR',String(r.u)],['Actual baud',String(+r.a.toFixed(1))],['Baud error',(r.e>=0?'+':'')+(r.e*100).toFixed(2)+' %'],['Frame',frame]);
@@ -1135,7 +1126,7 @@ const PER=[
    m?'    SPDR = data;                            // start: 8 clock pulses on SCK':'    SPDR = data;                            // byte the master will receive next',
    '    while (!(SPSR & (1 << SPIF))) { }       // wait until all 8 bits are shifted','    return SPDR;                            // byte received at the same time','}');
    if(m)o.loop.push(['// PORTB &= ~(1 << PB4); spi_transfer(0x55); PORTB |= (1 << PB4);','select, send one byte, deselect']);}
-  else o.isr('SPI_STC_vect',[['uint8_t received = SPDR;','a byte has been exchanged'],['','write SPDR here to prepare the next byte']]);
+  else o.isr('SPI_STC_vect',[['uint8_t received = SPDR;','a byte has been exchanged'],['(void)received;','use the byte here'],['','write SPDR here to prepare the next byte']]);
   o.met.push(['Role',m?'Master':'Slave'],['SCK',m?fmtHz(fcpu(S)/div):'from master'],['CPOL / CPHA',`${mode>>1} / ${mode&1}`],['Bit order',s.order==='msb'?'MSB first':'LSB first']);
   if(m)o.note.push('SS (PB4) is an output here and serves as chip select. If it were an input and went low, the SPI would drop out of master mode.');
   else o.note.push(`A slave can follow SCK up to F_CPU / 4 = ${fmtHz(fcpu(S)/4)}.`);},
@@ -1146,12 +1137,14 @@ const PER=[
  def:{on:0,role:'m',scl:'100000',addr:32,gc:0},
  sf(s,S){return pick(this.fields(s,S),['role','scl','addr']);},
  apply(s){s.gc=0;},
- fields:s=>[{k:'role',l:'Role',t:'seg',o:[['m','Master'],['s','Slave']]},
-  ...(s.role==='m'?[{k:'scl',l:'Bus speed (SCL)',t:'seg',o:[['10000','10 kHz'],['100000','100 kHz'],['400000','400 kHz']],h:'100 kHz works with every device; 400 kHz is “fast mode”.'}]
+ /* a master needs TWBR >= 10, so a speed above F_CPU / 36 cannot be chosen */
+ fields:(s,S)=>[{k:'role',l:'Role',t:'seg',o:[['m','Master'],['s','Slave']]},
+  ...(s.role==='m'?[{k:'scl',l:'Bus speed (SCL)',t:'seg',o:[['10000','10 kHz'],['100000','100 kHz'],['400000','400 kHz']].map(([v,n])=>[v,n,+v>fcpu(S)/36]),h:'100 kHz works with every device; 400 kHz is “fast mode”.'}]
    :[{k:'addr',l:'Own address (7-bit, decimal)',t:'num',min:8,max:119,h:`= 0x${hex(cl(s.addr,0,127))}. Addresses 0x08–0x77 are free for devices.`},{k:'gc',l:'Answer general call',sub:'address 0x00',t:'sw'}])],
  build(s,o,S){const F=fcpu(S);o.rt('TWDR');
-  if(s.role==='m'){const scl=+s.scl;let r=null;for(const [ps,P] of [[0,1],[1,4],[2,16],[3,64]]){const t=Math.round((F/scl-16)/(2*P));if(t>=0&&t<=255){r={ps,P,t,a:F/(16+2*t*P)};break;}}
-   if(!r){o.warn.push(`${fmtHz(scl)} is too fast for a ${fmtHz(F)} CPU clock: the CPU must run at least 16× faster than SCL.`);return;}
+  if(s.role==='m'){const scl=+s.scl;let r=null;for(const [ps,P] of [[0,1],[1,4],[2,16],[3,64]]){const t=Math.max(0,Math.ceil((F/scl-16)/(2*P)-1e-9));if(t<=255){r={ps,P,t,a:F/(16+2*t*P)};break;}}
+   if(!r)return;
+   if(r.t<10){r={ps:0,P:1,t:10,a:F/36};o.warn.push(`${fmtHz(scl)} is too fast for a ${fmtHz(F)} CPU clock: the CPU must run at least 36× faster than SCL.`);}
    if(r.ps)o.x('TWSR',0xF8|r.ps,BX(r.ps===1?['TWPS0']:r.ps===2?['TWPS1']:['TWPS1','TWPS0']),`prescaler ×${r.P}`);else o.x('TWSR',0xF8,'0','prescaler ×1 (TWPS1:0 = 00)');
    o.n('TWBR',r.t,`SCL = F_CPU / (16 + 2·${r.t}·${r.P}) = ${fmtHz(r.a)}`);
    o.w('TWCR',['TWEN'],'TWI on: takes over PC0 (SCL) and PC1 (SDA)');
@@ -1163,10 +1156,10 @@ const PER=[
     'uint8_t twi_status(void)','{','    return TWSR & 0xF8;                     // status code, prescaler bits masked','}');
    o.loop.push(['// twi_start(); twi_write(0x50 << 1); twi_write(data); twi_stop();','example: write one byte to device 0x50']);
    o.met.push(['SCL',fmtHz(r.a)],['TWBR',String(r.t)],['Prescaler','×'+r.P],['Error',pct(Math.abs(r.a-scl)/scl)]);
-   if(r.t<10)o.warn.push(`TWBR = ${r.t}. In master mode the datasheet asks for TWBR ≥ 10 — use a slower bus or a faster CPU clock.`);}
+  }
   else{const a=cl(s.addr,0,127);o.x('TWAR',(a<<1)|(s.gc?1:0),`(0x${hex(a)} << 1)${s.gc?' | (1 << TWGCE)':''}`,'own address in bits 7:1');
    o.w('TWCR',['TWEA','TWEN','TWIE'],'answer our address, TWI on, interrupt on');
-   o.isr('TWI_vect',[['switch (TWSR & 0xF8)','status code tells what just happened'],['{',''],['case 0x60:','our address + write received'],['case 0x80:','data byte received ...'],['    { uint8_t data = TWDR; (void)data; } break;','... read it'],['case 0xA8:','our address + read: master wants data'],['case 0xB8:','byte sent, master wants more'],['    TWDR = 0x00; break;','load the byte to send'],['default: break;',''],['}',''],['TWCR = (1 << TWINT) | (1 << TWEA) | (1 << TWEN) | (1 << TWIE);','clear TWINT, keep answering']]);
+   o.isr('TWI_vect',[['switch (TWSR & 0xF8)','status code tells what just happened'],['{',''],['case 0x60: break;','our address + write received'],['case 0x80:','data byte received ...'],['    { uint8_t data = TWDR; (void)data; } break;','... read it'],['case 0xA8:','our address + read: master wants data'],['case 0xB8:','byte sent, master wants more'],['    TWDR = 0x00; break;','load the byte to send'],['default: break;',''],['}',''],['TWCR = (1 << TWINT) | (1 << TWEA) | (1 << TWEN) | (1 << TWIE);','clear TWINT, keep answering']]);
    o.met.push(['Address','0x'+hex(a)+' ('+a+')'],['General call',s.gc?'yes':'no']);
    if(a<8||a>119)o.warn.push('Addresses below 0x08 and above 0x77 are reserved by the I²C standard.');}
   o.note.push('Both lines need pull-up resistors (about 4.7 kΩ to VCC). The chip only pulls them low.');},
@@ -1197,7 +1190,7 @@ const PER=[
   const a=['ADEN'];if(s.trig==='free')a.push('ADSC');if(tr[1]>=0)a.push('ADATE');if(s.int)a.push('ADIE');if(ps&4)a.push('ADPS2');if(ps&2)a.push('ADPS1');if(ps&1)a.push('ADPS0');
   o.w('ADCSRA',a,`ADC on, clk/${div} = ${fmtHz(fa)}${s.trig==='free'?', first conversion started':''}`);o.rt('ADC');
   const ty=left?'uint8_t':'uint16_t',rd=left?'ADCH':'ADC';
-  if(s.int)o.isr('ADC_vect',[[`${ty} value = ${rd};`,left?'upper 8 bits of the result':'result 0 ... 1023']]);
+  if(s.int)o.isr('ADC_vect',[[`${ty} value = ${rd};`,left?'upper 8 bits of the result':'result 0 ... 1023'],['(void)value;','use the result here']]);
   if(s.trig==='single'&&!s.int){o.proto.push(`${ty} adc_read(uint8_t channel);`);o.help.push(`${ty} adc_read(uint8_t channel)`,'{',
    '    ADMUX = (ADMUX & 0xE0) | (channel & 0x07);  // keep REFS1:0 and ADLAR, pick ADC0-7',
    '    ADCSRA |= (1 << ADSC);                  // start one conversion',
@@ -1247,32 +1240,29 @@ const ALT={
  PB0:[['XCK','usart','USART clock (synchronous)',s=>{s.mode='sync'},s=>{s.mode='async'}],['T0','t0','Timer0 external clock',s=>{s.cs='6'},s=>{s.cs='3'}]],
  PB1:[['T1','t1','Timer1 external clock',s=>{s.cs='6'},s=>{s.cs='3'}]],
  PB2:[['INT2','ext','External interrupt 2',s=>{s.i2=1},s=>{s.i2=0}],['AIN0','ac','Comparator + input',s=>{s.pos='ain0'},s=>{s.pos='bg'}]],
- PB3:[['OC0','t0','Timer0 output',s=>{if(s.com==='0')s.com=(s.mode==='fast'||s.mode==='pc')?'2':'1'},s=>{s.com='0'}],['AIN1','ac','Comparator − input',s=>{s.neg='ain1'},s=>{s.on=0}]],
+ PB3:[['OC0','t0','Timer0 output',s=>{if(s.goal!=='pwm')s.goal='square'},s=>{s.goal='tick'}],['AIN1','ac','Comparator − input',s=>{s.neg='ain1'},s=>{s.on=0}]],
  PD0:[['RXD','usart','USART receive',s=>{s.rx=1},s=>{s.rx=0}]],
  PD1:[['TXD','usart','USART transmit',s=>{s.tx=1},s=>{s.tx=0}]],
  PD2:[['INT0','ext','External interrupt 0',s=>{s.i0=1},s=>{s.i0=0}]],
  PD3:[['INT1','ext','External interrupt 1',s=>{s.i1=1},s=>{s.i1=0}]],
- PD4:[['OC1B','t1','Timer1 output B',s=>{if(s.comB==='0')s.comB=t1i(s).pwm?'2':'1'},s=>{s.comB='0'}]],
- PD5:[['OC1A','t1','Timer1 output A',s=>{const I=t1i(s);if(s.comA==='0')s.comA=I.pwm&&I.ts!=='A'?'2':'1'},s=>{s.comA='0'}]],
+ PD4:[['OC1B','t1','Timer1 output B',s=>{if(s.goal==='pwm'){if(s.chan==='A')s.chan='AB';}else{s.chan=s.goal==='square'?'AB':'B';s.goal='pwm';}},s=>{if(s.goal==='pwm'&&s.chan==='AB')s.chan='A';else s.goal='tick';}]],
+ PD5:[['OC1A','t1','Timer1 output A',s=>{if(s.goal==='pwm'){if(s.chan==='B')s.chan='AB';}else s.goal='square';},s=>{if(s.goal==='pwm'&&s.chan==='AB')s.chan='B';else s.goal='tick';}]],
  PD6:[['ICP1','t1','Timer1 input capture',s=>{s.capt=1},s=>{s.capt=0}]],
- PD7:[['OC2','t2','Timer2 output',s=>{if(s.com==='0')s.com=(s.mode==='fast'||s.mode==='pc')?'2':'1'},s=>{s.com='0'}]],
+ PD7:[['OC2','t2','Timer2 output',s=>{if(s.goal!=='pwm')s.goal='square'},s=>{s.goal='tick'}]],
  PC0:[['SCL','twi','TWI (I²C) clock',()=>{},s=>{s.on=0}]],PC1:[['SDA','twi','TWI (I²C) data',()=>{},s=>{s.on=0}]],
- PC6:[['TOSC1','t2','Watch crystal for Timer2',s=>{s.async=1},s=>{s.async=0}]],PC7:[['TOSC2','t2','Watch crystal for Timer2',s=>{s.async=1},s=>{s.async=0}]]};
+ PC6:[['TOSC1','t2','Watch crystal for Timer2',s=>{s.goal='rtc'},s=>{s.goal='tick'}]],PC7:[['TOSC2','t2','Watch crystal for Timer2',s=>{s.goal='rtc'},s=>{s.goal='tick'}]]};
 [['PB4','SS','slave select'],['PB5','MOSI','master out, slave in'],['PB6','MISO','master in, slave out'],['PB7','SCK','clock']].forEach(([p,f,t])=>ALT[p]=[[f,'spi','SPI '+t,()=>{},s=>{s.on=0}]]);
 [['PC2','TCK','test clock'],['PC3','TMS','mode select'],['PC4','TDO','data out'],['PC5','TDI','data in']].forEach(([p,f,t])=>ALT[p]=[[f,'jtag','JTAG '+t,s=>{s.st='on'},s=>{s.st='code'}]]);
 for(let i=0;i<8;i++)ALT['PA'+i]=[['ADC'+i,'adc','Analog input '+i,s=>{if(!s.ch.includes(i))s.ch=[...s.ch,i].sort((a,b)=>a-b)},s=>{s.ch=s.ch.filter(x=>x!==i);if(!s.ch.length)s.on=0}]];
 const GM=[['','Not used'],['in','Input'],['inpu','Input, pull-up'],['out0','Output, low'],['out1','Output, high']];
 
 /* ---------- State ---------- */
-const KEY='atmega16-configurator-v2';
+
 const clone=x=>JSON.parse(JSON.stringify(x));
-function blank(){const S={view:'pin',tabs:[],ex:'',pkg:'dip',p:{}};for(const p of PER)S.p[p.id]=clone(p.def);return S;}
-/* every visit starts with a blank chip: factory clock (1 MHz internal RC), nothing enabled, no example loaded */
-function load(){return blank();}
-const MKEY='atmega16-configurator-mode';
-const SIMPLE=true;   /* one mode: you set what you need, the app picks the registers */
-let S=load(),B={},CL={},CODE=[],hist=[],fut=[],pend=null,selBit=null,calcMsg='',popPin=null;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* every visit starts with a blank chip: factory clock (1 MHz internal RC), nothing enabled */
+function blank(){const S={view:'pin',pkg:'dip',p:{}};for(const p of PER)S.p[p.id]=clone(p.def);return S;}
+
+let S=blank(),B={},CL={},CODE=[],hist=[],fut=[],pend=null,popPin=null;
 const snap=()=>{hist.push(JSON.stringify(S));if(hist.length>150)hist.shift();fut=[];};
 const active=p=>!!(p.fixed||S.p[p.id].on);
 
@@ -1288,8 +1278,9 @@ function mk(){const o={regs:[],code:[],isrs:[],help:[],proto:[],loop:[],start:[]
  o.fuse=(r,v)=>{const e=ent(r);e.v=v;e.own=0xFF;e.fuse=1;};
  o.isr=(v,body)=>o.isrs.push({v,body});
  return o;}
-function normF(get,s){for(let k=0;k<2;k++)for(const f of get()){if(f.t!=='seg'&&f.t!=='sel')continue;const vals=f.o.flatMap(x=>x.g?x.o.map(y=>y[0]):[x[0]]).map(String);if(!vals.includes(String(s[f.k])))s[f.k]=vals[0];}}
-const simpleFor=p=>SIMPLE&&!!p.sf;
+function normF(get,s){for(let k=0;k<2;k++)for(const f of get()){if(f.t!=='seg'&&f.t!=='sel')continue;const vals=f.o.flatMap(x=>x.g?x.o.map(y=>y[0]):x[2]?[]:[x[0]]).map(String);if(vals.length&&!vals.includes(String(s[f.k])))s[f.k]=vals[0];}}
+/* a peripheral with sf() shows that short form, and apply() picks its registers */
+const simpleFor=p=>!!p.sf;
 const formFields=(p,s)=>simpleFor(p)?p.sf(s,S):p.fields(s,S);
 function syncSimple(){for(const p of PER)if(p.infer)p.infer(S.p[p.id],S);}
 /* ---------- Registers → settings ----------
@@ -1360,9 +1351,9 @@ function stableRegs(p,o){const list=p.id==='gpio'?['DDR','PORT','PIN'].map(x=>[x
  return out;}
 function flipBit(rn,bit){const p=PM[S.view],s=S.p[p.id],dec=DEC[p.id],e=stableRegs(p,B[p.id]).find(x=>x.r===rn);if(!dec||!e)return;
  const want=((e.v>>bit)&1)^1,nv=e.v^(1<<bit),g=n=>n===rn?nv:((B[p.id].regs.find(x=>x.r===n)||{}).v??null);
- const an=ANCHOR;snap();dec(s,g,S);s.lock=1;if(p.infer)p.infer(s,S);render();
+ snap();dec(s,g,S);s.lock=1;if(p.infer)p.infer(s,S);render();
  const e2=stableRegs(p,B[p.id]).find(x=>x.r===rn);
- if(!e2||((e2.v>>bit)&1)!==want){S=JSON.parse(hist.pop());ANCHOR=an;render();toast('That bit cannot be changed on its own: the other settings depend on it');}}
+ if(!e2||((e2.v>>bit)&1)!==want){S=JSON.parse(hist.pop());render();toast('That bit cannot be changed on its own: the other settings depend on it');}}
 /* Timer results, only what matters: the setting the timer is in (mode, prescaler), what you asked for,
    how close it gets (actual value shown only when it differs), and the duty cycle for PWM. */
 const TIMERS=new Set(['t0','t1','t2']);
@@ -1425,8 +1416,9 @@ const plabel=c=>(PFX[c.pid]||'')+c.fn;
    a peripheral that is off only shows a tab while you are looking at its page */
 function tabIds(){const ids=['pin','clock',...PER.filter(p=>p.id!=='clock'&&p.id!=='jtag'&&isOn(p)).map(p=>p.id)];if(PM[S.view]&&!ids.includes(S.view))ids.push(S.view);return ids;}
 function drawTabs(){const ids=tabIds();
+ const stop=ids.includes(S.view)?S.view:ids[0];   /* one tab stop; arrow keys do the rest */
  $('#tabs').innerHTML=ids.map(id=>{const p=PM[id],fix=!p||id==='clock',name=id==='pin'?'Pinout':id==='code'?'main.c':p.name;
-  return `<div class="tab${S.view===id?' sel':''}"><button role="tab" data-view="${id}" aria-selected="${S.view===id}">${esc(name)}${p&&B[id].warn.length?'<i class="iss" title="Needs attention"></i>':''}</button></div>`;}).join('');}
+  return `<div class="tab${S.view===id?' sel':''}"><button role="tab" data-view="${id}" tabindex="${id===stop?0:-1}" aria-selected="${S.view===id}">${esc(name)}${p&&B[id].warn.length?'<i class="iss" title="Needs attention"></i>':''}</button></div>`;}).join('');}
 function drawSide(){$('#side').innerHTML=Object.entries(GROUPS).map(([g,gl])=>`<section><h3>${gl}</h3>${PER.filter(p=>p.grp===g).map(p=>{const on=isOn(p),iss=B[p.id].warn.length;
  return `<div class="row${on?' on':''}" data-hov="${p.id}"><button class="nm" data-open="${p.id}" title="Open the ${esc(p.name)} tab"><span>${esc(p.name)}</span>${iss?'<i class="iss" title="Needs attention"></i>':''}</button>${p.fixed?'':`<input type="checkbox" class="sw" data-on="${p.id}" ${S.p[p.id].on?'checked':''} aria-label="Turn ${esc(p.name)} on or off">`}</div>`}).join('')}</section>`).join('');}
 /* CubeMX-style package drawing: flat fills, square corners, fixed colours in every theme */
@@ -1517,12 +1509,14 @@ function fieldHTML(f,s){const id='f-'+f.k,v=s[f.k];
  if(f.t==='hr')return `<h4${f.first?' style="border:0;margin-top:4px;padding-top:0"':''}>${esc(f.l)}</h4>`;
  if(f.t==='sw')return `<label class="swrow" for="${id}"><span>${esc(f.l)}${f.sub?`<small class="mono">${esc(f.sub)}</small>`:''}</span><input type="checkbox" class="sw" id="${id}" data-k="${f.k}" ${v?'checked':''}></label>`;
  let c='';
- if(f.t==='seg')c=`<div class="seg" role="group" aria-label="${esc(f.l)}">${f.o.map(([a,b])=>`<button type="button" data-k="${f.k}" data-v="${a}" aria-pressed="${String(v)===String(a)}">${esc(b)}</button>`).join('')}</div>`;
+ /* never highlight a greyed-out choice (a peripheral that is off has not been normalised yet) */
+ const shown=f.t==='seg'&&f.o.some(o=>o[2]&&String(o[0])===String(v))?(f.o.find(o=>!o[2])||[v])[0]:v;
+ if(f.t==='seg')c=`<div class="seg" role="group" aria-label="${esc(f.l)}">${f.o.map(([a,b,off])=>`<button type="button" data-k="${f.k}" data-v="${a}" aria-pressed="${String(shown)===String(a)}"${off?' disabled':''}>${esc(b)}</button>`).join('')}</div>`;
  if(f.t==='sel'){DDOPTS[f.k]=f.o;const all=f.o.flatMap(x=>x.g?x.o:[x]),cur=all.find(([a])=>String(a)===String(v))||all[0];
   c=`<button type="button" class="ddb" id="${id}" data-dd="${f.k}" aria-haspopup="listbox" aria-expanded="false">${esc(cur?cur[1]:'')}</button>`;}
  if(f.t==='num')c=`<div class="num"><input type="number" id="${id}" data-k="${f.k}"${f.min!=null?` min="${f.min}"`:''}${f.max!=null?` max="${f.max}"`:''} step="${f.step||1}" value="${esc(v)}" inputmode="${f.step==='any'?'decimal':'numeric'}">${f.u?`<span class="u">${esc(f.u)}</span>`:''}${f.ku?`<div class="seg" role="group" aria-label="Unit">${f.units.map(([a,b])=>`<button type="button" data-k="${f.ku}" data-v="${a}" aria-pressed="${String(s[f.ku])===a}">${b}</button>`).join('')}</div>`:''}${f.tog?`<div class="seg" role="group" aria-label="Enter as">${f.tog.o.map(([a,b])=>`<button type="button" data-k="${f.tog.k}" data-v="${a}" aria-pressed="${String(s[f.tog.k]||f.tog.o[0][0])===a}">${b}</button>`).join('')}</div>`:''}</div>`;
  if(f.t==='multi')c=`<div class="multi" role="group" aria-label="${esc(f.l)}">${f.o.map(([a,b])=>`<button type="button" data-k="${f.k}" data-m="${a}" aria-pressed="${v.includes(a)}">${esc(b)}</button>`).join('')}</div>`;
- if(f.t==='calc')return `<div class="field"><label for="${id}">${esc(f.l)}</label><div class="calc"><input type="number" id="${id}" data-k="${f.k}" min="0" step="any" value="${esc(v)}"><span>Hz</span><button type="button" class="btn" data-calc="1">Apply</button></div>${calcMsg?`<p class="hint">${esc(calcMsg)}</p>`:''}</div>`;
+
  return `<div class="field">${f.tog?`<label for="${id}">${esc(f.l)}</label>`:f.t==='seg'||f.t==='multi'?`<span class="fl">${esc(f.l)}</span>`:`<label for="${id}">${esc(f.l)}</label>`}${c}</div>`;}
 function gpioForm(s){const P=s.port||'B';
  return `<div class="field"><span class="fl">Port</span><div class="seg" role="group" aria-label="Port">${'ABCD'.split('').map(x=>`<button type="button" data-k="port" data-v="${x}" aria-pressed="${x===P}">Port ${x}</button>`).join('')}</div></div>
@@ -1539,7 +1533,7 @@ function drawPage2(v){
  else if(v==='code'){page.innerHTML=`<div class="codep"><div class="cbar"><div><b>main.c</b><span id="cinfo"></span></div><button class="btn" data-copy="all">Copy main.c</button></div><pre id="code"></pre></div>`;drawCode();}
  else{page.innerHTML=`<div class="pp"><div id="ihead"></div><div id="iwarn"></div><div id="ibody"></div></div>`;drawPer();}}
 function drawHeadP(){const p=PM[S.view],on=active(p),mine=Object.entries(CL).flatMap(([pin,c])=>c.filter(x=>x.pid===p.id).map(x=>[pin,x.fn]));
- $('#ihead').innerHTML=`<div class="ph"><h1>${esc(p.name)}</h1>${p.fixed?'':`<input type="checkbox" class="sw" data-on="${p.id}" ${on?'checked':''} aria-label="Turn ${esc(p.name)} on or off">`}</div>${infoHTML(p)}<div class="pins">${on?mine.map(([pin,fn])=>`<span><b>${pin}</b> ${esc(fn)}</span>`).join(''):''}</div>`;
+ $('#ihead').innerHTML=`<div class="ph"><h1>${esc(p.name)}</h1>${p.fixed?'':`<input type="checkbox" class="sw" data-on="${p.id}" ${on?'checked':''} aria-label="Turn ${esc(p.name)} on or off">`}</div>${infoHTML(p)}<div class="pins">${on?mine.map(([pin,fn])=>`<span><b>${esc(pin)}</b> ${esc(fn)}</span>`).join(''):''}</div>`;
  $('#iwarn').innerHTML=B[p.id].warn.map(w=>`<p class="warn">${esc(w)}</p>`).join('');}
 let DDOPTS={};
 function drawPer(){const p=PM[S.view],s=S.p[p.id];DDOPTS={};closeDD();drawHeadP();
@@ -1550,14 +1544,10 @@ function regHTML(e){const r=R[e.r],w=r.w,nb=r.b?8:w;
  let cells='';for(let i=0;i<nb;i++){const bit=nb-1-i,name=r.b?r.b[i]:'',val=(e.v>>bit)&1,own=(e.own>>bit)&1,key=e.r+'.'+i;
   const cls=['bit'];if(r.b&&!name)cls.push('rs');else if(!own)cls.push('na');if(val&&own&&!e.rt)cls.push('one');if(own&&!e.rt&&!e.fuse&&!(r.b&&!name)&&DEC[S.view])cls.push('ed');
   cells+=`<button type="button" class="${cls.join(' ')}" data-bit="${key}"><small>${name||(r.b?'—':bit)}</small><span>${e.rt?'·':val}</span></button>`;}
- const pk=selBit&&selBit.startsWith(e.r+'.')?+selBit.split('.')[1]:-1,pn=pk>=0?(r.b?r.b[pk]:''):null;
+
  const val=e.rt?'set at run time':w===16?`${e.v} · 0x${hex(e.v,4)}`:`0x${hex(e.v)} · ${e.v.toString(2).padStart(8,'0')}`;
- return `<div class="reg"><div class="rh"><b title="${esc(r.d)}">${e.r}</b><span class="hx">${val}</span></div><div class="bits${nb===16?' w16':''}">${cells}</div>${pk>=0?`<p class="bd">${pn?`<b>${pn}</b> — ${esc(bitDesc(pn))}`:r.b?'Reserved bit: always write 0.':`Bit ${nb-1-pk} of ${e.r}. ${esc(r.d)}`}</p>`:''}</div>`;}
-function autoList(p,s){if(!simpleFor(p)||!p.fields)return [];const sk=new Set(p.sf(s,S).flatMap(f=>[f.k,f.ku]).filter(Boolean));
- return p.fields(s,S).filter(f=>f.k&&!sk.has(f.k)&&!['hr','calc','txt'].includes(f.t)&&!(f.t==='sw'&&!s[f.k])).map(f=>{const v=s[f.k];let t;
-  if(f.t==='seg'||f.t==='sel'){const o=f.o.flatMap(x=>x.g?x.o:[x]).find(x=>String(x[0])===String(v));t=o?o[1]:String(v);}
-  else if(f.t==='sw')t=f.sub?'On · '+f.sub:'On';else if(f.t==='multi')t=v.map(i=>'ADC'+i).join(', ')||'none';else t=String(v);
-  return [f.l,t.replace(/\s{2,}/g,' ')];});}
+ return `<div class="reg"><div class="rh"><b title="${esc(r.d)}">${e.r}</b><span class="hx">${val}</span></div><div class="bits${nb===16?' w16':''}">${cells}</div></div>`;}
+
 function drawOut(){const p=PM[S.view],o=B[p.id];if(!$('#iout'))return;
  const code=CODE.filter(x=>x[1]===p.id&&x[2]!=='call').map(x=>x[0]);while(code.length&&!code[0])code.shift();
  $('#ires').innerHTML=(o.met.length?`<section class="out"><h3>Result</h3>${o.met.length?`<dl class="met">${o.met.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:''}</section>`:'');
@@ -1569,7 +1559,7 @@ function drawOut(){const p=PM[S.view],o=B[p.id];if(!$('#iout'))return;
 function drawCode(){if(!$('#code'))return;$('#code').innerHTML=CODE.map(([t,p])=>`<span class="l"${p?` data-p="${p}" title="Open the ${esc(PM[p].name)} tab"`:''}>${hl(t)}</span>`).join('');$('#cinfo').textContent=`${CODE.length} lines · click a line to open its peripheral`;}
 function drawHead(){
  document.querySelectorAll('.viewsw [data-hw]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.hw==='code')===(S.view==='code'))));
- document.querySelectorAll('.modesw [data-mode]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode==='simple')===SIMPLE)));
+
  const n=PER.reduce((a,p)=>a+B[p.id].warn.length,0),b=$('#issues');b.hidden=!n;b.textContent=n+(n>1?' issues':' issue');
  $('#undo').disabled=!hist.length;$('#redo').disabled=!fut.length;drawPrefs();localize(document.body);placeThumbs();}
 /* Sliding thumbs: option groups and the tab bar are redrawn on every change, so remember where each
@@ -1585,46 +1575,68 @@ function placeSegThumbs(prev={}){document.querySelectorAll('.seg,#tabs').forEach
   if(cur){if(cur.join()!==now.join())set(now);return;}          /* thumb already on screen: just slide */
   g.classList.add('noanim');set(old||now);getComputedStyle(g,pe).transform;g.classList.remove('noanim');
   if(old){getComputedStyle(g,pe).transition;set(now);}});}
-/* Keep what you clicked still: remember the clicked control's place on screen, and after the redraw scroll
-   by however much it moved (a warning or register added above it would otherwise push it down). */
-let ANCHOR=null;
-function anchorFrom(el){if(!el||!el.closest||!page.contains(el))return null;
- const sel=el.dataset.bit?`[data-bit="${el.dataset.bit}"]`:el.dataset.k&&el.dataset.v!==undefined?`[data-k="${el.dataset.k}"][data-v="${el.dataset.v}"]`:
-  el.dataset.k&&el.dataset.m!==undefined?`[data-k="${el.dataset.k}"][data-m="${el.dataset.m}"]`:el.id?'#'+el.id:el.dataset.gpin?`[data-gpin="${el.dataset.gpin}"]`:el.dataset.on?`.ph [data-on="${el.dataset.on}"]`:null;
- return sel?{sel,top:el.getBoundingClientRect().top}:null;}
-function keepAnchor(a){if(!a)return;const el=document.querySelector(a.sel);if(!el)return;const dy=el.getBoundingClientRect().top-a.top;if(Math.abs(dy)<1)return;
- if(page.scrollHeight>page.clientHeight)page.scrollTop+=dy;else scrollBy(0,dy);}
-function render(){const pv=snapThumbs();ANCHOR=null;compute();CODE=gen();drawTabs();drawPage();drawHead();if(popPin)drawPop();save();placeSegThumbs(pv);}
+function render(){const pv=snapThumbs();compute();CODE=gen();drawTabs();drawPage();drawHead();if(popPin)drawPop();placeSegThumbs(pv);}
 function lite(){const pv=snapThumbs();compute();CODE=gen();drawTabs();setTimeout(()=>placeSegThumbs(pv));
  if(S.view==='pin'){drawSide();drawChip();}else if(S.view==='code')drawCode();else{drawHeadP();drawOut();}
- drawHead();save();}
-function openTab(id,go){if(go){S.view=id;selBit=null;calcMsg='';}}
+ drawHead();}
+function openTab(id,go){if(go)S.view=id;}
 let lastHw='pin';
-function go(view){closePop();if(view!=='code')lastHw=view;S.view=view;selBit=null;calcMsg='';render();page.scrollTop=0;if(matchMedia('(max-width:760px)').matches&&scrollY>TABS.offsetTop)scrollTo(0,TABS.offsetTop-8);}
+function go(view){closePop();if(view!=='code')lastHw=view;S.view=view;render();page.scrollTop=0;if(matchMedia('(max-width:760px)').matches&&scrollY>TABS.offsetTop)scrollTo(0,TABS.offsetTop-8);}
 
 /* ---------- Pin pop-over ---------- */
 const pop=$('#pop');
 const NOSIMPLE=new Set(['T0','T1','ICP1','XCK']);
 function drawPop(){const pin=popPin,c=CL[pin]||[],g=S.p.gpio.pins[pin],isIO=pin[0]==='P'&&pin.length===3;
- const alts=(ALT[pin]||[]).map((a,i)=>[...a.slice(0,3),i]).filter(a=>!(SIMPLE&&NOSIMPLE.has(a[0])));
+ const alts=(ALT[pin]||[]).map((a,i)=>[...a.slice(0,3),i]).filter(a=>!NOSIMPLE.has(a[0]));
  const now=c.length?c.map(x=>`${PM[x.pid].name} · ${x.fn}`).join(', '):'Not used';
  pop.innerHTML=`<div class="ph2"><b>${pin}</b><span>pin ${pinNo(pin)}</span><button class="x" data-close aria-label="Close">×</button></div><p class="now${c.length>1?' bad':''}">${c.length>1?'Conflict: ':'Now: '}${esc(now)}</p>
  ${isIO?`<h4>Digital I/O</h4><div class="pg">${GM.map(([a,b])=>`<button type="button" data-gm="${a}" aria-pressed="${(g?g.m:'')===a}">${b}</button>`).join('')}</div>${g?`<input type="text" data-plabel placeholder="Label, e.g. LED" value="${esc(g.label||'')}" maxlength="14" aria-label="Pin label" style="margin-top:8px">`:''}`:''}
  ${alts.length?`<h4>Peripheral function</h4>${alts.map(a=>{const act=c.some(x=>x.pid===a[1]&&x.fn===a[0]);return `<button type="button" class="alt" data-alt="${a[3]}" aria-pressed="${act}"><b>${a[0]}</b><span>${esc(a[2])}</span></button>`}).join('')}`:''}`;}
+/* ---------- Project files ---------- */
+/* a project file may come from anyone, so only known settings with sensible values are taken from it */
+function readProject(d){if(!d||d.app!=='atmega16-lab'||!d.p||typeof d.p!=='object')throw new Error('not a project');
+ const N=blank();if(PKGS.some(x=>x[0]===d.pkg))N.pkg=d.pkg;
+ for(const p of PER){const from=d.p[p.id],to=N.p[p.id];if(!from||typeof from!=='object')continue;
+  for(const k of [...Object.keys(p.def),'lock',...(p.def.goal?['by']:[])]){if(!Object.prototype.hasOwnProperty.call(from,k))continue;const v=from[k];
+   if(k==='pins'){for(const [pin,g] of Object.entries(v||{}))if(/^P[A-D][0-7]$/.test(pin)&&g&&GM.some(x=>x[0]&&x[0]===g.m))to.pins[pin]={m:g.m,label:cleanLabel(g.label||'').slice(0,14)};}
+   else if(k==='ch'){if(Array.isArray(v))to.ch=[...new Set(v.filter(x=>Number.isInteger(x)&&x>=0&&x<8))].sort((a,b)=>a-b);}
+   else if(k==='port'){if(/^[A-D]$/.test(v))to.port=v;}
+   else if(k==='lock')to.lock=v?1:0;
+   else if(k==='by'){if(v==='t'||v==='f')to.by=v;}
+   else if(typeof p.def[k]==='number'){if(Number.isFinite(v))to[k]=v;}
+   else if(typeof v==='string'&&/^[\w.]{0,12}$/.test(v))to[k]=v;}}
+ return N;}
+/* inside claude.ai a page may only save a file through the viewer's downloads capability; elsewhere a plain link works */
+let DL=null;
+if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DL=d;},()=>{});
+function saveProject(){const name='atmega16-project.json',data=JSON.stringify({app:'atmega16-lab',version:1,pkg:S.pkg,p:S.p},null,1);
+ if(DL){DL.save({filename:name,data}).catch(e=>{if(!e||e.code!=='declined')toast('The project could not be saved here');});return;}
+ const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function openProject(text){const prev=S;let pushed=false;
+ try{const N=readProject(JSON.parse(text));snap();pushed=true;S=N;lastHw='pin';closePop();render();toast('Project opened');}
+ catch(e){S=prev;if(pushed)hist.pop();render();toast('That file is not an ATmega16 Lab project');}}
+$('#savep').onclick=saveProject;
+$('#openp').onclick=()=>$('#filep').click();
+$('#filep').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)openProject(f.size>200000?'':await f.text());};
+/* arrow keys move along the tab bar */
+$('#tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;const ids=tabIds(),at=e.target.closest('[data-view]');if(!at)return;
+ const i=ids.indexOf(at.dataset.view),n=e.key==='Home'?0:e.key==='End'?ids.length-1:(i+(e.key==='ArrowRight'?1:-1)+ids.length)%ids.length,id=ids[n];
+ e.preventDefault();go(id);const b=$(`#tabs [data-view="${id}"]`);if(b)b.focus();});
 function openPop(pin,el){if(!(ALT[pin]||(pin[0]==='P'&&pin.length===3))){if(POWSEL[pin]){openTab(POWSEL[pin],true);go(POWSEL[pin]);}return;}
  popPin=pin;drawPop();pop.hidden=false;localize(pop);const r=el.getBoundingClientRect(),W=pop.offsetWidth,H=pop.offsetHeight;
  const left=LEFT.includes(pin);let x=left?r.left+r.width-W+20:r.left-20,yy=r.bottom+4;
  if(yy+H>innerHeight-8)yy=Math.max(8,r.top-H-4);x=Math.max(8,Math.min(innerWidth-W-8,x));
  pop.style.left=x+'px';pop.style.top=yy+'px';lensFor(pop);const f=pop.querySelector('button[aria-pressed=true],button[data-gm]');if(f)f.focus({preventScroll:true});}
 function closePop(){if(popPin){popPin=null;pop.hidden=true;}}
-function release(pin,keep){for(const c of (CL[pin]||[])){if(c.pid==='gpio'||(keep&&c.pid===keep[1]&&c.fn===keep[0]))continue;const a=(ALT[pin]||[]).find(x=>x[1]===c.pid&&x[0]===c.fn),s=S.p[c.pid];if(a)a[4](s,S);else if(!PM[c.pid].fixed)s.on=0;}}
+function release(pin,keep){for(const c of (CL[pin]||[])){if(c.pid==='gpio'||(keep&&c.pid===keep[1]&&c.fn===keep[0]))continue;const a=(ALT[pin]||[]).find(x=>x[1]===c.pid&&x[0]===c.fn),s=S.p[c.pid];if(a){a[4](s,S);s.lock=0;}else if(!PM[c.pid].fixed)s.on=0;}}
 function setGpio(pin,m){const g=S.p.gpio.pins;release(pin);if(m)g[pin]={m,label:g[pin]?.label||''};else delete g[pin];}
 pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if('close' in b.dataset){closePop();return;}
- if(b.dataset.gm!==undefined){snap();setGpio(popPin,b.dataset.gm);S.p.gpio.port=popPin[1];if(b.dataset.gm)openTab('gpio',false);if(SIMPLE)syncSimple();render();const i=pop.querySelector('[data-plabel]');if(i)i.focus();return;}
- if(b.dataset.alt!==undefined){snap();const a=ALT[popPin][+b.dataset.alt],p=PM[a[1]],s=S.p[p.id],was=active(p);release(popPin,a);delete S.p.gpio.pins[popPin];if(!p.fixed)s.on=1;s.lock=0;a[3](s,S);if(SIMPLE)syncSimple();openTab(p.id,false);closePop();render();}});
+ if(b.dataset.gm!==undefined){snap();setGpio(popPin,b.dataset.gm);S.p.gpio.port=popPin[1];if(b.dataset.gm)openTab('gpio',false);render();const i=pop.querySelector('[data-plabel]');if(i)i.focus();return;}
+ if(b.dataset.alt!==undefined){snap();const a=ALT[popPin][+b.dataset.alt],p=PM[a[1]],s=S.p[p.id],was=active(p);release(popPin,a);delete S.p.gpio.pins[popPin];if(!p.fixed)s.on=1;s.lock=0;a[3](s,S);openTab(p.id,false);closePop();render();}});
 pop.addEventListener('focusin',e=>{if(e.target.matches('[data-plabel]'))pend=JSON.stringify(S);});
-pop.addEventListener('input',e=>{if(e.target.matches('[data-plabel]')){const g=S.p.gpio.pins[popPin];if(g){g.label=e.target.value.replace(/[^\w .\-+]/g,'');lite();}}});
+pop.addEventListener('input',e=>{if(e.target.matches('[data-plabel]')){const g=S.p.gpio.pins[popPin];if(g){g.label=cleanLabel(e.target.value);lite();}}});
 pop.addEventListener('change',e=>{if(e.target.matches('[data-plabel]')&&pend){hist.push(pend);pend=null;drawHead();}});
 
 /* ---------- Events ---------- */
@@ -1642,8 +1654,7 @@ function showTip(b){const [rn,ix]=b.dataset.bit.split('.'),r=R[rn],i=+ix,nb=r.b?
  TIP.innerHTML=`<div class="th"><b>${esc(name||rn+' bit '+bit)}</b><span>${esc(rn)} · bit ${bit} · ${v==='·'?'set at run time':'value '+v}</span></div><p>${esc(d)}</p>${b.classList.contains('ed')?'<p class="tk">Click to change it to '+(v==='1'?'0':'1')+'.</p>':''}`;
  localize(TIP);TIP.classList.add('show');const a=b.getBoundingClientRect(),w=TIP.offsetWidth,h=TIP.offsetHeight;
  let x=a.left+a.width/2-w/2,y=a.top-h-8;if(y<8)y=a.bottom+8;x=Math.max(8,Math.min(innerWidth-w-8,x));TIP.style.left=x+'px';TIP.style.top=y+'px';}
-let infoPinned=false;   /* the info card stays open after a click until you close it */
-function hideTip(force){if(infoPinned&&force!==true)return;infoPinned=false;TIP.classList.remove('show','wide');}
+function hideTip(){TIP.classList.remove('show');}
 /* ---------- Rounded dropdown (replaces the browser's square <select> list) ---------- */
 const DDM=document.createElement('div');DDM.id='ddm';DDM.setAttribute('role','listbox');document.body.append(DDM);let ddBtn=null,ddPick=null;
 function openDD(btn,opts,cur,pick){if(ddBtn===btn){closeDD();return;}closeDD();ddBtn=btn;ddPick=pick;btn.setAttribute('aria-expanded','true');
@@ -1661,36 +1672,26 @@ DDM.addEventListener('keydown',e=>{const os=[...DDM.querySelectorAll('.ddo')],i=
 document.addEventListener('mousedown',e=>{if(ddBtn&&!DDM.contains(e.target)&&!ddBtn.contains(e.target))closeDD();},true);
 addEventListener('resize',closeDD);addEventListener('scroll',e=>{if(!DDM.contains(e.target))closeDD();},true);
 page.addEventListener('mouseover',e=>{const r=e.target.closest('[data-hov]');hov(r?r.dataset.hov:null);pinHover(e.target.closest('#chip [data-pin]'));
- const b=e.target.closest('[data-bit]'),inf=e.target.closest('[data-info]');if(infoPinned)return;if(b)showTip(b);else if(inf)showInfo(inf);else hideTip();});
+ const b=e.target.closest('[data-bit]');if(b)showTip(b);else hideTip();});
 /* info panel, always shown under the title: what the peripheral does, its pins and its registers */
 function infoHTML(p){const pins=[...new Set([...Object.entries(ALT).flatMap(([pin,a])=>a.filter(x=>x[1]===p.id).map(x=>`${pin} ${x[0]}`)),...Object.entries(POWSEL).filter(([,id])=>id===p.id).map(([pin])=>pin)])];
  const regs=p.id==='gpio'?['DDRx','PORTx','PINx']:(REGSET[p.id]||[]).map(x=>x[0]);
  return `<div class="pinfo"><span class="info" aria-hidden="true">i</span><div><p>${esc(p.intro)}</p>${pins.length?`<p class="tl"><span>Pins</span>${esc(pins.join(', '))}</p>`:''}${regs.length?`<p class="tl"><span>Registers</span>${esc(regs.join(', '))}</p>`:''}</div></div>`;}
-function showInfo(btn){const p=PM[btn.dataset.info];if(!p)return;
- const pins=[...new Set([...Object.entries(ALT).flatMap(([pin,a])=>a.filter(x=>x[1]===p.id).map(x=>`${pin} ${x[0]}`)),...Object.entries(POWSEL).filter(([,id])=>id===p.id).map(([pin])=>pin)])];
- const regs=p.id==='gpio'?['DDRx','PORTx','PINx']:(REGSET[p.id]||[]).map(x=>x[0]);
- TIP.innerHTML=`<div class="th"><b class="tn">${esc(p.name)}</b></div><p>${esc(p.intro)}</p>${pins.length?`<p class="tl"><span>Pins</span>${esc(pins.join(', '))}</p>`:''}${regs.length?`<p class="tl"><span>Registers</span>${esc(regs.join(', '))}</p>`:''}`;
- TIP.classList.add('show','wide');const a=btn.getBoundingClientRect(),w=TIP.offsetWidth;
- TIP.style.left=Math.max(8,Math.min(innerWidth-w-8,a.left))+'px';TIP.style.top=(a.bottom+8)+'px';}
-page.addEventListener('click',e=>{const inf=e.target.closest('[data-info]');
- if(inf){if(infoPinned)hideTip(true);else{showInfo(inf);infoPinned=true;inf.setAttribute('aria-expanded','true');}return;}
- if(infoPinned)hideTip(true);});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&infoPinned)hideTip(true);});
+
 page.addEventListener('focusin',e=>{const b=e.target.closest&&e.target.closest('[data-bit]');if(b)showTip(b);});
-page.addEventListener('focusout',()=>hideTip());addEventListener('scroll',e=>{if(!DDM.contains(e.target))hideTip(true);},true);
+page.addEventListener('focusout',hideTip);addEventListener('scroll',e=>{if(!DDM.contains(e.target))hideTip();},true);
 page.addEventListener('mouseleave',()=>{hov(null);pinHover(null);});
 document.addEventListener('click',e=>{
  if(popPin&&!pop.contains(e.target)&&!e.target.closest('[data-pin]'))closePop();
  {const grp=e.target.closest('.modesw');if(grp&&!e.target.closest('button')){grp.querySelector('button').click();return;}}
- const t=e.target.closest('[data-pin],[data-view],[data-open],[data-copy],[data-on1],[data-mode],[data-hw],.l[data-p]');if(!t)return;
- /* the two top-right toggles flip on any click, like a switch; other "Edit in Advanced mode" links just set the mode */
- if(t.dataset.mode){setMode(t.closest('.modesw')?(SIMPLE?'adv':'simple'):t.dataset.mode);return;}
+ const t=e.target.closest('[data-pin],[data-view],[data-open],[data-copy],[data-hw],.l[data-p]');if(!t)return;
+ /* the Hardware/Code toggle flips on any click, like a switch */
  if(t.dataset.hw){if(S.view!=='code')go('code');else go(lastHw==='pin'||PM[lastHw]?lastHw:'pin');return;}
  if(t.dataset.pin){e.stopPropagation();openPop(t.dataset.pin,t);return;}
  if(t.dataset.view){go(t.dataset.view);return;}
  if(t.dataset.open){openTab(t.dataset.open,false);go(t.dataset.open);return;}
  if(t.dataset.copy){copy(t.dataset.copy==='all'?CODE.map(x=>x[0]).join('\n')+'\n':CODE.filter(x=>x[1]===S.view&&x[2]!=='call').map(x=>x[0]).join('\n').replace(/^\n+/,'')+'\n');return;}
- if(t.dataset.on1){snap();S.p[t.dataset.on1].on=1;render();return;}
+
  if(t.dataset.p){openTab(t.dataset.p,false);go(t.dataset.p);}});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&popPin){closePop();return;}
@@ -1707,29 +1708,28 @@ function slideSwitch(sel,to){if(matchMedia('(prefers-reduced-motion: reduce)').m
  document.querySelectorAll(sel).forEach(el=>{el.checked=!to;void el.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>{el.checked=to;}));});}
 /* package toggle on the Pinout */
 page.addEventListener('click',e=>{const b=e.target.closest('#ctop [data-k="pkg"]');if(!b||b.dataset.v===pkgOf())return;snap();S.pkg=b.dataset.v;closePop();render();});
-page.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!PM[S.view])return;const s=S.p[S.view];ANCHOR=anchorFrom(b);
- if(b.dataset.dd){const k=b.dataset.dd;openDD(b,DDOPTS[k]||[],s[k],v=>{snap();s.lock=0;s[k]=v;calcMsg='';render();});return;}
+page.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!PM[S.view])return;const s=S.p[S.view];
+ if(b.dataset.dd){const k=b.dataset.dd;openDD(b,DDOPTS[k]||[],s[k],v=>{snap();s.lock=0;s[k]=v;render();});return;}
  if(b.dataset.ddgpin){const pin=b.dataset.ddgpin;openDD(b,GM,(S.p.gpio.pins[pin]||{m:''}).m,v=>{snap();setGpio(pin,v);render();});return;}
  if(b.dataset.bit){if(!b.classList.contains('ed'))return;   /* click flips a bit; the settings follow */
   const [rn,ix]=b.dataset.bit.split('.'),r=R[rn],nb=r.b?8:r.w;flipBit(rn,nb-1-(+ix));
   const nb2=document.querySelector(`[data-bit="${b.dataset.bit}"]`);if(nb2&&nb2.matches(':hover'))showTip(nb2);return;}
  if(b.dataset.k||b.dataset.m!==undefined)s.lock=0;     /* a setting changed: the app picks the registers again */
  if(b.dataset.k==='by'&&b.dataset.v!==s.by){snap();const T=tickT(s);s.by=b.dataset.v;if(T>0&&isFinite(T))setEvery(s,T);else s.unit=s.by==='f'?'Hz':'ms';render();return;}
- if(b.dataset.v!==undefined&&b.dataset.k){snap();s[b.dataset.k]=b.dataset.v;calcMsg='';render();return;}
- if(b.dataset.m!==undefined){snap();const v=+b.dataset.m,a=s[b.dataset.k];s[b.dataset.k]=a.includes(v)?a.filter(x=>x!==v):[...a,v].sort((x,y)=>x-y);render();return;}
- if(b.dataset.calc){const i=$('#f-target');if(i&&isFinite(parseFloat(i.value)))s.target=parseFloat(i.value);snap();calcMsg=PM[S.view].calc(s,S);render();}});
+ if(b.dataset.v!==undefined&&b.dataset.k){snap();s[b.dataset.k]=b.dataset.v;render();return;}
+ if(b.dataset.m!==undefined){snap();const v=+b.dataset.m,a=s[b.dataset.k];s[b.dataset.k]=a.includes(v)?a.filter(x=>x!==v):[...a,v].sort((x,y)=>x-y);render();}});
 page.addEventListener('focusin',e=>{if(e.target.matches('input[type=number],input[type=text]'))pend=JSON.stringify(S);});
 page.addEventListener('input',e=>{const t=e.target;if(!PM[S.view])return;const s=S.p[S.view];
- if(t.dataset.glabel){const g=S.p.gpio.pins[t.dataset.glabel];if(g){g.label=t.value.replace(/[^\w .\-+]/g,'');lite();}return;}
- if(t.type==='number'&&t.dataset.k){const v=parseFloat(t.value);if(isFinite(v)){s[t.dataset.k]=v;s.lock=0;if(t.dataset.k!=='target')lite();}}});
-page.addEventListener('change',e=>{const t=e.target;ANCHOR=anchorFrom(t);if(t.dataset.on||!PM[S.view])return;const s=S.p[S.view];
+ if(t.dataset.glabel){const g=S.p.gpio.pins[t.dataset.glabel];if(g){g.label=cleanLabel(t.value);lite();}return;}
+ if(t.type==='number'&&t.dataset.k){const v=parseFloat(t.value);if(isFinite(v)){s[t.dataset.k]=v;s.lock=0;lite();}}});
+page.addEventListener('change',e=>{const t=e.target;if(t.dataset.on||!PM[S.view])return;const s=S.p[S.view];
  if(t.dataset.gpin){snap();setGpio(t.dataset.gpin,t.value);render();return;}
- if(t.dataset.glabel!==undefined||t.type==='number'){if(pend){hist.push(pend);pend=null;}if(t.dataset.k!=='target')render();else drawHead();return;}
+ if(t.dataset.glabel!==undefined||t.type==='number'){if(pend){hist.push(pend);pend=null;}render();return;}
  const k=t.dataset.k;if(!k)return;snap();s.lock=0;
- if(t.type==='checkbox')s[k]=t.checked?1:0;else s[k]=t.value;calcMsg='';render();
+ if(t.type==='checkbox')s[k]=t.checked?1:0;else s[k]=t.value;render();
  if(t.type==='checkbox')slideSwitch(`input.sw[data-k="${k}"]`,t.checked);});
-function undo(){if(!hist.length)return;fut.push(JSON.stringify(S));S=JSON.parse(hist.pop());selBit=null;closePop();render();}
-function redo(){if(!fut.length)return;hist.push(JSON.stringify(S));S=JSON.parse(fut.pop());selBit=null;closePop();render();}
+function undo(){if(!hist.length)return;fut.push(JSON.stringify(S));S=JSON.parse(hist.pop());closePop();render();}
+function redo(){if(!fut.length)return;hist.push(JSON.stringify(S));S=JSON.parse(fut.pop());closePop();render();}
 $('#undo').onclick=undo;$('#redo').onclick=redo;
 /* language and theme are preferences, not part of the project: remembered, and not on the undo list */
 function drawPrefs(){const th=document.documentElement.dataset.theme==='dark'?'dark':'light';
@@ -1737,9 +1737,9 @@ function drawPrefs(){const th=document.documentElement.dataset.theme==='dark'?'d
  document.querySelectorAll('[data-theme-v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeV===th)));}
 const remember=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 /* like the Hardware/Code toggle, both flip on any click */
-$('.langsw').addEventListener('click',e=>{e.stopPropagation();LANG=LANG==='hr'?'en':'hr';remember('atmega16-lang',LANG);document.documentElement.lang=LANG;closeDD();closePop();hideTip(true);render();});
+$('.langsw').addEventListener('click',e=>{e.stopPropagation();LANG=LANG==='hr'?'en':'hr';remember('atmega16-lang',LANG);document.documentElement.lang=LANG;closeDD();closePop();hideTip();render();});
 $('.themesw').addEventListener('click',e=>{e.stopPropagation();const d=document.documentElement,dark=d.dataset.theme!=='dark';if(dark)d.dataset.theme='dark';else delete d.dataset.theme;remember('atmega16-theme',dark?'dark':'light');closeDD();drawPrefs();placeThumbs();});
-$('#reset').onclick=()=>{snap();S=blank();lastHw='pin';selBit=null;calcMsg='';closePop();render();page.scrollTop=0;scrollTo(0,0);toast('Reset to a blank chip. Undo brings it back.');};
+$('#reset').onclick=()=>{snap();S=blank();lastHw='pin';closePop();render();page.scrollTop=0;scrollTo(0,0);toast('Reset to a blank chip. Undo brings it back.');};
 
 $('#issues').onclick=()=>{const p=PER.find(p=>B[p.id].warn.length);if(p){openTab(p.id,false);go(p.id);}};
 addEventListener('resize',closePop);
@@ -1748,10 +1748,8 @@ function placeThumbs(){document.querySelectorAll('.modesw').forEach(g=>{const b=
  g.style.setProperty('--tx',b.offsetLeft+'px');g.style.setProperty('--tw',b.offsetWidth+'px');});}
 document.querySelectorAll('.modesw').forEach(g=>g.classList.add('noanim'));
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.modesw.noanim').forEach(g=>g.classList.remove('noanim'))));
-function setMode(m){const s=m==='simple';if(s===SIMPLE)return;SIMPLE=s;try{localStorage.setItem(MKEY,s?'simple':'adv')}catch(e){}
- if(s){snap();syncSimple();}selBit=null;calcMsg='';closePop();render();
- toast(s?'Simple mode: set what you need, the app picks the registers':'Advanced mode: every register option is yours');}
-if(SIMPLE)syncSimple();
+
+syncSimple();
 
 /* ---------- Liquid glass: floating bars + edge refraction ---------- */
 const HDR=$('header'),TABS=$('#tabs'),LENSDEFS=$('#lensdefs');

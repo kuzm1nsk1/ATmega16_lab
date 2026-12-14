@@ -12,16 +12,19 @@ A teaching tool for learning register programming on the ATmega16 microcontrolle
 - Click a bit to flip it and the settings update to match
 - Generated C code for `avr-gcc`
 - English and Croatian, light and dark mode
+- Save a project to a file and open it again
 
 ## How to use
 
-1. Turn a peripheral on in the list on the left.
+1. Turn a peripheral on in the list on the left, or click a pin and pick a function.
 2. Set what you want it to do in its tab.
 3. Switch to **Code** and copy `main.c`.
 
+The app starts with a blank chip every time. Use **Save project** to keep your work.
+
 ## Run it offline
 
-Download `ATmega16_lab.html` and open it in a browser. It is a single file with nothing to install. Without internet the fonts look slightly different and the datasheet link does not work.
+Download `ATmega16_lab.html` and open it in a browser. It is a single file with nothing to install. Only the datasheet link needs internet.
 
 ## Note
 
