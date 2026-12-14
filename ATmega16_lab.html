@@ -1607,12 +1607,12 @@ function readProject(d){if(!d||d.app!=='atmega16-lab'||!d.p||typeof d.p!=='objec
    else if(typeof v==='string'&&/^[\w.]{0,12}$/.test(v))to[k]=v;}}
  return N;}
 /* inside claude.ai a page may only save a file through the viewer's downloads capability; elsewhere a plain link works */
-let DL=null;
-if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DL=d;},()=>{});
-function saveProject(){const name='atmega16-project.json',data=JSON.stringify({app:'atmega16-lab',version:1,pkg:S.pkg,p:S.p},null,1);
- if(DL){DL.save({filename:name,data}).catch(e=>{if(!e||e.code!=='declined')toast('The project could not be saved here');});return;}
- const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+const DL=window.claude&&window.claude.use?window.claude.use('downloads').catch(()=>null):null;
+function saveLink(name,data){const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
  const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function saveProject(){const name='atmega16-project.json',data=JSON.stringify({app:'atmega16-lab',version:1,pkg:S.pkg,p:S.p},null,1);
+ if(!DL){saveLink(name,data);return;}
+ DL.then(d=>d?d.save({filename:name,data}):saveLink(name,data)).catch(e=>{if(!e||e.code!=='declined')toast('The project could not be saved here');});}
 function openProject(text){const prev=S;let pushed=false;
  try{const N=readProject(JSON.parse(text));snap();pushed=true;S=N;lastHw='pin';closePop();render();toast('Project opened');}
  catch(e){S=prev;if(pushed)hist.pop();render();toast('That file is not an ATmega16 Lab project');}}
