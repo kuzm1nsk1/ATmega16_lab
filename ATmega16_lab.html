@@ -209,7 +209,7 @@ section.out h3 .btn{margin-left:auto;min-height:30px;font-size:13px;letter-spaci
 .met{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
 .met div{background:var(--card2);border-radius:14px;padding:10px 13px;box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 .5px var(--edge)}
 .met dt{font-size:12px;color:var(--mute);font-weight:500}
-.met dd{margin:2px 0 0;font-weight:600;font-size:17px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.met dd{white-space:pre-line;margin:2px 0 0;font-weight:600;font-size:17px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .notes p{font-size:13.5px;color:var(--mute);margin:12px 0 0}
 .notes code{display:block;background:var(--card2);border-radius:10px;padding:8px 11px;margin:6px 0;color:var(--ink);font-size:12.5px;overflow-wrap:anywhere;box-shadow:inset 0 0 0 .5px var(--edge)}
 .notes b{color:var(--ink);font-weight:600}
@@ -266,6 +266,7 @@ section.out h3 .btn{margin-left:auto;min-height:30px;font-size:13px;letter-spaci
 #tip.show{opacity:1;visibility:visible;transform:none;transition:opacity .16s ease,transform .22s cubic-bezier(.2,1.35,.45,1)}
 #tip .th b{display:block;font-family:var(--mono);font-size:14px}
 #tip .th span{font-size:12px;color:var(--mute)}
+#tip .od{display:block;margin-top:3px}#tip .od b{font-family:var(--mono);font-size:12px;display:inline-block;min-width:36px}
 #tip p{margin:6px 0 0;font-size:13px;line-height:1.45}#tip .tk{color:var(--acc);font-weight:600;font-size:12px}
 .bit{cursor:default}.bit.ed{cursor:pointer}
 @media (max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
@@ -551,7 +552,7 @@ const HRP=[
  ['OCR1A ({0}) is above TOP ({1}): compare A never happens.','OCR1A ({0}) je iznad TOP-a ({1}): compare A se nikad ne događa.'],['OCR1B ({0}) is above TOP ({1}): compare B never happens.','OCR1B ({0}) je iznad TOP-a ({1}): compare B se nikad ne događa.'],
  ['Baud error is {0} % — above about 2 % communication fails. Try another baud rate, double speed, or a crystal such as 7.3728 or 14.7456 MHz.','Pogreška baud ratea je {0} % — iznad približno 2 % komunikacija ne radi. Probaj drugi baud rate, dvostruku brzinu ili kristal poput 7.3728 ili 14.7456 MHz.'],
  ['Even the slowest SPI clock ({0}) is faster than {1}. Use a lower F_CPU.','I najsporiji SPI takt ({0}) brži je od {1}. Koristi niži F_CPU.'],
- ['I/O address {0} · memory address {1}','I/O adresa {0} · memorijska adresa {1}'],
+ ['I/O address {0}','I/O adresa {0}'],['Memory address {0}','Memorijska adresa {0}'],
  ['when TCNT{0} = OCR{1}','kad je TCNT{0} jednak OCR{1}'],
  ['when TCNT{0} passes {1}','kad TCNT{0} prijeđe {1}'],
  ['{0} is too fast for a {1} CPU clock: the CPU must run at least 36× faster than SCL.','{0} je prebrzo za takt procesora {1}: procesor mora raditi barem 36× brže od SCL-a.'],
@@ -570,7 +571,7 @@ const HRP=[
 function tr(s){const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2];if(!core)return s;return m[1]+trCore(core)+m[3];}
 function trCore(c){if(Object.prototype.hasOwnProperty.call(HR,c))return HR[c];
  for(const p of HRP){const m=c.match(p.re);if(!m)continue;const v={};p.ids.forEach((id,i)=>v[id]=trCore(m[i+1]));return p.hr.replace(/\{(\d)\}/g,(_,id)=>v[id]);}
- for(const sep of [' · ',', ']){const parts=c.split(sep);if(parts.length>1){const out=parts.map(trCore);if(out.join(sep)!==c)return out.join(sep);}}
+ for(const sep of ['\n',' · ',', ']){const parts=c.split(sep);if(parts.length>1){const out=parts.map(trCore);if(out.join(sep)!==c)return out.join(sep);}}
  const n=c.match(/^(Clock & fuses|Sleep mode|GPIO pins|External interrupts|Analog comparator) (\S.*)$/);return n?HR[n[1]]+' '+n[2]:c;}
 const L_ATTR=['title','aria-label','placeholder'];
 function localize(root){if(!root)return;
@@ -849,7 +850,7 @@ function t8(n){const T2=n==='2',D=T2?D2:D0,pin=T2?'PD7':'PB3',P=pin[1],ddb='DD'+
     W.push(sq?(slow?`${fmtHz(f)} is too low for an 8-bit timer at this clock; the lowest is ${fmtHz(lo/2)}. Use Timer1.`:`${fmtHz(f)} is too high; the highest is ${fmtHz(F/4)}.`)
      :(slow?`${fmtT(1/f)} is too long for an 8-bit timer at this clock; the longest is ${fmtT(1/lo)}. Use Timer1, or count several interrupts in software.`:`${fmtT(1/f)} is too short; the shortest is ${fmtT(2/F)}.`));}
    Object.assign(s,{mode:'ctc',cs:String(r.cs),ocr:r.top,com:sq?'1':'0',cmp:sq?0:1,ovf:0});
-   const a=F/(D[r.cs]*(r.top+1))/(sq?2:1);M.push(['Target',sq||s.by==='f'?fmtHz(f):fmtT(1/f)]);if(fit)M.push(['Error',pct(Math.abs(a-f)/f)]);return {W,M};}
+   const a=F/(D[r.cs]*(r.top+1))/(sq?2:1),hz=sq||s.by==='f';M.push(['Target',hz?fmtHz(f):fmtT(1/f)],['Actual',hz?fmtHz(a):fmtT(1/a)],['Error',pct(Math.abs(a-f)/f)]);return {W,M};}
   const f=freqHz(s);if(!(f>0)||!isFinite(f)){W.push('Enter a PWM frequency.');return {W,M};}
   let b=null;D.forEach((N,cs)=>{if(!N)return;for(const [m,dv] of [['fast',256],['pc',510]]){const a=F/(N*dv),e=Math.abs(a-f)/f;if(!b||e<b.e-1e-12)b={m,cs,a,e};}});
   const d=clampPct(s.duty);
@@ -1006,8 +1007,8 @@ const PER=[
   if(pw){const A=s.chan.includes('A'),Bc=s.chan.includes('B'),oc=d=>cl(Math.round(clampPct(d)*(top+1))-1,0,top);
    Object.assign(s,{mode:'14',cs,icr:top,comA:A?'2':'0',comB:Bc?'2':'0',cmpa:0,cmpb:0,ovf:0,capt:0});if(A)s.ocra=oc(s.duty);if(Bc)s.ocrb=oc(s.dutyB);
    if(A&&!clampPct(s.duty)){s.comA='3';s.ocra=top;}if(Bc&&!clampPct(s.dutyB)){s.comB='3';s.ocrb=top;}   /* real 0 %: see Timer0 */
-   M.push(['Target',fmtHz(f)]);if(fit)M.push(['Error',pct(Math.abs(a-f)/f)]);M.push(['Duty-cycle steps',String(top+1)]);}
-  else{Object.assign(s,{mode:'4',cs,ocra:top,comA:sq?'1':'0',comB:'0',cmpa:sq?0:1,cmpb:0,ovf:0,capt:0});M.push(['Target',sq||s.by==='f'?fmtHz(f):fmtT(1/f)]);if(fit)M.push(['Error',pct(Math.abs(a-f)/f)]);}
+   M.push(['Target',fmtHz(f)],['Actual',fmtHz(a)],['Error',pct(Math.abs(a-f)/f)],['Duty-cycle steps',String(top+1)]);}
+  else{Object.assign(s,{mode:'4',cs,ocra:top,comA:sq?'1':'0',comB:'0',cmpa:sq?0:1,cmpb:0,ovf:0,capt:0});const hz=sq||s.by==='f';M.push(['Target',hz?fmtHz(f):fmtT(1/f)],['Actual',hz?fmtHz(a):fmtT(1/a)],['Error',pct(Math.abs(a-f)/f)]);}
   return {W,M};},
  infer(s,S){const I=t1i(s),N=D0[+s.cs],F=fcpu(S),ca=+s.comA,cb=+s.comB;if(!N)return;
   const per=(I.kind==='pc'||I.kind==='pfc'?2*I.top:I.top+1)*N/F;if(!(per>0))return;
@@ -1369,8 +1370,9 @@ const TIMERS=new Set(['t0','t1','t2']);
 function timerResult(p,o,s){const m=Object.fromEntries(o.met),D=p.id==='t2'?D2:D0,N=D[+s.cs],out=[];
  const mode=p.id==='t1'?t1i(s).name:(p.id==='t2'&&+s.async?'Watch crystal · ':'')+MODE8[s.mode];
  out.push(['Mode',mode],['Prescaler',N?(p.id==='t2'&&+s.async?'32.768 kHz / ':'clk / ')+N:(p.id==='t1'?'T1 pin':'T0 pin')]);
- const sq=Object.keys(m).find(k=>k.startsWith('Square wave')),actual=m['Closest possible']||(sq&&m[sq])||m['PWM frequency']||m['Match every']||m['Overflow every'];
- if(m.Target){out.push(['Target',m.Target]);if(m.Error&&m.Error!=='0 %'){if(actual&&actual!==m.Target)out.push(['Actual',actual]);out.push(['Error',m.Error]);}}
+ const sq=Object.keys(m).find(k=>k.startsWith('Square wave')),actual=m.Actual||m['Closest possible']||(sq&&m[sq])||m['PWM frequency']||m['Match every']||m['Overflow every'];
+ /* what you asked for, what the timer really does, and how far apart they are (always shown) */
+ if(m.Target){out.push(['Target',m.Target]);if(actual)out.push(['Actual',actual]);if(m.Error)out.push(['Error',m.Error]);}
  else if(actual)out.push([m['PWM frequency']?'PWM frequency':sq?'Frequency':'Interrupt every',actual]);
  for(const k of ['Duty cycle','OC1A duty','OC1B duty'])if(m[k]&&m[k]!=='output off')out.push([k==='Duty cycle'?'Duty cycle':k,m[k]]);
  /* which interrupts will fire, and when (the vector name is the one used in main.c) */
@@ -1379,7 +1381,7 @@ function timerResult(p,o,s){const m=Object.fromEntries(o.met),D=p.id==='t2'?D2:D
  else if(s.cmp)I.push(['Compare match',`${T}_COMP_vect`,`when TCNT${n} = OCR${n}`]);
  if(s.ovf)I.push(['Overflow',`${T}_OVF_vect`,`when TCNT${n} passes ${top}`]);
  if(n==='1'&&s.capt)I.push(['Input capture',`${T}_CAPT_vect`,'on the selected edge at ICP1']);
- for(const i of I)out.push(['Interrupt',i.join(' · ')]);
+ for(const i of I)out.push(['Interrupt',i.join('\n')]);   /* one line each: kind, vector, condition */
  return out;}
 function compute(){const AW={},AM={};
  for(const p of PER){if(!active(p))continue;const s=S.p[p.id];
@@ -1667,12 +1669,17 @@ function pinHover(pg){document.querySelectorAll('#chip .hl').forEach(g=>{if(g!==
 const TIP=$('#tip');
 function showTip(b){const [rn,ix]=b.dataset.bit.split('.'),r=R[rn],i=+ix,nb=r.b?8:r.w,bit=nb-1-i,name=r.b?r.b[i]:'',v=b.querySelector('span').textContent;
  const d=name?bitDesc(name):r.b?'Reserved bit: always write 0.':`Bit ${bit} of the ${r.w}-bit number stored in ${rn}.`;
- TIP.innerHTML=`<div class="th"><b>${esc(name||rn+' bit '+bit)}</b><span>${esc(rn)} · bit ${bit} · ${v==='·'?'set at run time':'value '+v}</span></div><p>${esc(d)}</p>${b.classList.contains('ed')?'<p class="tk">Click to change it to '+(v==='1'?'0':'1')+'.</p>':''}`;
+ TIP.innerHTML=`<div class="th"><b>${esc(name||rn+' bit '+bit)}</b><span>${esc(rn)} · bit ${bit} · ${v==='·'?'set at run time':'value '+v}</span></div><p>${descHTML(d)}</p>${b.classList.contains('ed')?'<p class="tk">Click to change it to '+(v==='1'?'0':'1')+'.</p>':''}`;
  placeTip(b);}
+/* a description that lists options ("000 stopped, 001 clk/1, ...") gets one row per option */
+function descHTML(d){const t=LANG==='hr'?tr(d):d,i=t.indexOf(': ');
+ if(i>0){const parts=t.slice(i+2).replace(/\.$/,'').split(', ');
+  if(parts.length>=3&&parts.every(x=>/^[01]{1,4}(\s|=)/.test(x)))return esc(t.slice(0,i))+':'+parts.map(x=>{const m=x.match(/^([01]{1,4})\s*=?\s*([\s\S]*)$/);return `<span class="od"><b>${m[1]}</b> ${esc(m[2])}</span>`;}).join('');}
+ return esc(t);}
 /* the info sign on a register card: full name, what it is for, and where it lives (datasheet) */
 function showRegTip(b){const n=b.dataset.regi,r=R[n];if(!r)return;
- const at=r.a!=null?`I/O address 0x${r.a.toString(16).toUpperCase().padStart(2,'0')} · memory address 0x${(r.a+0x20).toString(16).toUpperCase().padStart(2,'0')}`:'Set by the programmer, not by your code';
- TIP.innerHTML=`<div class="th"><b>${esc(n)}</b><span>${esc(fullReg(n))}</span></div><p>${esc(r.d)}</p><p class="tk">${esc(at)}</p>`;placeTip(b);}
+ const h2=x=>x.toString(16).toUpperCase().padStart(2,'0'),at=r.a!=null?[`I/O address 0x${h2(r.a)}`,`Memory address 0x${h2(r.a+0x20)}`]:['Set by the programmer, not by your code'];
+ TIP.innerHTML=`<div class="th"><b>${esc(n)}</b><span>${esc(fullReg(n))}</span></div><p>${esc(r.d)}</p>${at.map(x=>`<p class="tk">${esc(x)}</p>`).join('')}`;placeTip(b);}
 function placeTip(b){localize(TIP);TIP.classList.add('show');const a=b.getBoundingClientRect(),w=TIP.offsetWidth,h=TIP.offsetHeight;
  let x=a.left+a.width/2-w/2,y=a.top-h-8;if(y<8)y=a.bottom+8;x=Math.max(8,Math.min(innerWidth-w-8,x));TIP.style.left=x+'px';TIP.style.top=y+'px';}
 function hideTip(){TIP.classList.remove('show');}
