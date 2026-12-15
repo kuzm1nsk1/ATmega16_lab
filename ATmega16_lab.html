@@ -1551,7 +1551,7 @@ function regHTML(e){const r=R[e.r],w=r.w,nb=r.b?8:w;
   const cls=['bit'];if(r.b&&!name)cls.push('rs');else if(!own)cls.push('na');if(val&&own&&!e.rt)cls.push('one');if(own&&!e.rt&&!e.fuse&&!(r.b&&!name)&&DEC[S.view])cls.push('ed');
   cells+=`<button type="button" class="${cls.join(' ')}" data-bit="${key}"><small>${name||(r.b?'—':bit)}</small><span>${e.rt?'·':val}</span></button>`;}
 
- const val=e.rt?'set at run time':w===16?`${e.v} · 0x${hex(e.v,4)}`:`0x${hex(e.v)} · ${e.v.toString(2).padStart(8,'0')}`;
+ const val=e.rt?'set at run time':w===16?`${e.v} · 0x${hex(e.v,4)}`:`0x${hex(e.v)}`;
  return `<div class="reg"><div class="rh"><b title="${esc(r.d)}">${e.r}</b><button type="button" class="ri" data-regi="${e.r}" aria-label="About ${e.r}">i</button><span class="hx">${val}</span></div><div class="bits${nb===16?' w16':''}">${cells}</div></div>`;}
 
 function drawOut(){const p=PM[S.view],o=B[p.id];if(!$('#iout'))return;
