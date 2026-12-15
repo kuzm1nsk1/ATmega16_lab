@@ -217,7 +217,7 @@ section.out h3 .btn{margin-left:auto;min-height:30px;font-size:13px;letter-spaci
 .rh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .rh b{font-family:var(--mono);font-size:15px;font-weight:600}
 .rh .hx{font-family:var(--mono);color:var(--mute);font-size:13px}
-.rh .fr{color:var(--mute);font-size:13px}
+.rh .ri{width:18px;height:18px;border-radius:50%;border:0;padding:0;background:var(--card2);color:var(--mute);font:italic 600 11px/1 var(--sans);cursor:help;align-self:center;display:grid;place-items:center;box-shadow:inset 0 0 0 .5px var(--edge)}
 .rh em{font-style:normal;font-size:11.5px;font-weight:500;color:var(--mute);background:var(--card2);border-radius:980px;padding:1px 9px;margin-left:auto;box-shadow:inset 0 0 0 .5px var(--edge)}
 .rh .nb{font-size:11.5px;font-weight:500;color:var(--mute);background:var(--fill);border-radius:980px;padding:1px 9px}
 .rd{margin:2px 0 8px;font-size:13px;color:var(--mute)}
@@ -385,6 +385,7 @@ select.in,.num input,.gr input,.gr select,#pop input,.ddb{border-radius:12px;min
 let LANG='en';try{if(localStorage.getItem('atmega16-lang')==='hr')LANG='hr'}catch(e){}
 const HR={
 /* header, tabs, sidebar */
+'Set by the programmer, not by your code':'Postavlja programator, a ne tvoj kod',
 'Open project':'Otvori projekt','Save project':'Spremi projekt','Project opened':'Projekt je otvoren','The project could not be saved here':'Projekt se ovdje ne može spremiti','That file is not an ATmega16 Lab project':'Ta datoteka nije ATmega16 Lab projekt',
 'Undo':'Poništi','Undo (Ctrl+Z)':'Poništi (Ctrl+Z)','Redo':'Ponovi','Redo (Ctrl+Y)':'Ponovi (Ctrl+Y)','Reset: start again with a blank chip':'Reset: kreni ispočetka s praznim čipom',
 'Open the official ATmega16 datasheet (PDF, needs internet)':'Otvori službeni ATmega16 datasheet (PDF, treba internet)',
@@ -549,6 +550,7 @@ const HRP=[
  ['OCR1A ({0}) is above TOP ({1}): compare A never happens.','OCR1A ({0}) je iznad TOP-a ({1}): compare A se nikad ne događa.'],['OCR1B ({0}) is above TOP ({1}): compare B never happens.','OCR1B ({0}) je iznad TOP-a ({1}): compare B se nikad ne događa.'],
  ['Baud error is {0} % — above about 2 % communication fails. Try another baud rate, double speed, or a crystal such as 7.3728 or 14.7456 MHz.','Pogreška baud ratea je {0} % — iznad približno 2 % komunikacija ne radi. Probaj drugi baud rate, dvostruku brzinu ili kristal poput 7.3728 ili 14.7456 MHz.'],
  ['Even the slowest SPI clock ({0}) is faster than {1}. Use a lower F_CPU.','I najsporiji SPI takt ({0}) brži je od {1}. Koristi niži F_CPU.'],
+ ['I/O address {0} · memory address {1}','I/O adresa {0} · memorijska adresa {1}'],
  ['{0} is too fast for a {1} CPU clock: the CPU must run at least 36× faster than SCL.','{0} je prebrzo za takt procesora {1}: procesor mora raditi barem 36× brže od SCL-a.'],
  ['The ADC clock is {0}. For full 10-bit accuracy keep it between 50 and 200 kHz.','ADC takt je {0}. Za punu 10-bitnu točnost drži ga između 50 i 200 kHz.'],
  ['The trigger source is off. Turn on {0}, or conversions never start.','Izvor okidanja je isključen. Uključi {0}, inače pretvorbe neće krenuti.'],
@@ -1550,7 +1552,7 @@ function regHTML(e){const r=R[e.r],w=r.w,nb=r.b?8:w;
   cells+=`<button type="button" class="${cls.join(' ')}" data-bit="${key}"><small>${name||(r.b?'—':bit)}</small><span>${e.rt?'·':val}</span></button>`;}
 
  const val=e.rt?'set at run time':w===16?`${e.v} · 0x${hex(e.v,4)}`:`0x${hex(e.v)} · ${e.v.toString(2).padStart(8,'0')}`;
- return `<div class="reg"><div class="rh"><b title="${esc(r.d)}">${e.r}</b>${fullReg(e.r)?`<span class="fr">${esc(fullReg(e.r))}</span>`:''}<span class="hx">${val}</span></div><div class="bits${nb===16?' w16':''}">${cells}</div></div>`;}
+ return `<div class="reg"><div class="rh"><b title="${esc(r.d)}">${e.r}</b><button type="button" class="ri" data-regi="${e.r}" aria-label="About ${e.r}">i</button><span class="hx">${val}</span></div><div class="bits${nb===16?' w16':''}">${cells}</div></div>`;}
 
 function drawOut(){const p=PM[S.view],o=B[p.id];if(!$('#iout'))return;
  const code=CODE.filter(x=>x[1]===p.id&&x[2]!=='call').map(x=>x[0]);while(code.length&&!code[0])code.shift();
@@ -1656,7 +1658,12 @@ const TIP=$('#tip');
 function showTip(b){const [rn,ix]=b.dataset.bit.split('.'),r=R[rn],i=+ix,nb=r.b?8:r.w,bit=nb-1-i,name=r.b?r.b[i]:'',v=b.querySelector('span').textContent;
  const d=name?bitDesc(name):r.b?'Reserved bit: always write 0.':`Bit ${bit} of the ${r.w}-bit number stored in ${rn}.`;
  TIP.innerHTML=`<div class="th"><b>${esc(name||rn+' bit '+bit)}</b><span>${esc(rn)} · bit ${bit} · ${v==='·'?'set at run time':'value '+v}</span></div><p>${esc(d)}</p>${b.classList.contains('ed')?'<p class="tk">Click to change it to '+(v==='1'?'0':'1')+'.</p>':''}`;
- localize(TIP);TIP.classList.add('show');const a=b.getBoundingClientRect(),w=TIP.offsetWidth,h=TIP.offsetHeight;
+ placeTip(b);}
+/* the info sign on a register card: full name, what it is for, and where it lives (datasheet) */
+function showRegTip(b){const n=b.dataset.regi,r=R[n];if(!r)return;
+ const at=r.a!=null?`I/O address 0x${r.a.toString(16).toUpperCase().padStart(2,'0')} · memory address 0x${(r.a+0x20).toString(16).toUpperCase().padStart(2,'0')}`:'Set by the programmer, not by your code';
+ TIP.innerHTML=`<div class="th"><b>${esc(n)}</b><span>${esc(fullReg(n))}</span></div><p>${esc(r.d)}</p><p class="tk">${esc(at)}</p>`;placeTip(b);}
+function placeTip(b){localize(TIP);TIP.classList.add('show');const a=b.getBoundingClientRect(),w=TIP.offsetWidth,h=TIP.offsetHeight;
  let x=a.left+a.width/2-w/2,y=a.top-h-8;if(y<8)y=a.bottom+8;x=Math.max(8,Math.min(innerWidth-w-8,x));TIP.style.left=x+'px';TIP.style.top=y+'px';}
 function hideTip(){TIP.classList.remove('show');}
 /* ---------- Rounded dropdown (replaces the browser's square <select> list) ---------- */
@@ -1676,13 +1683,13 @@ DDM.addEventListener('keydown',e=>{const os=[...DDM.querySelectorAll('.ddo')],i=
 document.addEventListener('mousedown',e=>{if(ddBtn&&!DDM.contains(e.target)&&!ddBtn.contains(e.target))closeDD();},true);
 addEventListener('resize',closeDD);addEventListener('scroll',e=>{if(!DDM.contains(e.target))closeDD();},true);
 page.addEventListener('mouseover',e=>{const r=e.target.closest('[data-hov]');hov(r?r.dataset.hov:null);pinHover(e.target.closest('#chip [data-pin]'));
- const b=e.target.closest('[data-bit]');if(b)showTip(b);else hideTip();});
+ const ri=e.target.closest('[data-regi]'),b=e.target.closest('[data-bit]');if(ri)showRegTip(ri);else if(b)showTip(b);else hideTip();});
 /* info panel, always shown under the title: what the peripheral does, its pins and its registers */
 function infoHTML(p){const pins=[...new Set([...Object.entries(ALT).flatMap(([pin,a])=>a.filter(x=>x[1]===p.id).map(x=>`${pin} ${x[0]}`)),...Object.entries(POWSEL).filter(([,id])=>id===p.id).map(([pin])=>pin)])];
  const regs=p.id==='gpio'?['DDRx','PORTx','PINx']:(REGSET[p.id]||[]).map(x=>x[0]);
  return `<div class="pinfo"><span class="info" aria-hidden="true">i</span><div><p>${esc(p.intro)}</p>${pins.length?`<p class="tl"><span>Pins</span>${esc(pins.join(', '))}</p>`:''}${regs.length?`<p class="tl"><span>Registers</span>${esc(regs.join(', '))}</p>`:''}</div></div>`;}
 
-page.addEventListener('focusin',e=>{const b=e.target.closest&&e.target.closest('[data-bit]');if(b)showTip(b);});
+page.addEventListener('focusin',e=>{const ri=e.target.closest&&e.target.closest('[data-regi]'),b=e.target.closest&&e.target.closest('[data-bit]');if(ri)showRegTip(ri);else if(b)showTip(b);});
 page.addEventListener('focusout',hideTip);addEventListener('scroll',e=>{if(!DDM.contains(e.target))hideTip();},true);
 page.addEventListener('mouseleave',()=>{hov(null);pinHover(null);});
 document.addEventListener('click',e=>{
