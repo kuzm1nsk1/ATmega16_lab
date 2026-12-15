@@ -217,6 +217,7 @@ section.out h3 .btn{margin-left:auto;min-height:30px;font-size:13px;letter-spaci
 .rh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .rh b{font-family:var(--mono);font-size:15px;font-weight:600}
 .rh .hx{font-family:var(--mono);color:var(--mute);font-size:13px}
+.rh .fr{color:var(--mute);font-size:13px}
 .rh em{font-style:normal;font-size:11.5px;font-weight:500;color:var(--mute);background:var(--card2);border-radius:980px;padding:1px 9px;margin-left:auto;box-shadow:inset 0 0 0 .5px var(--edge)}
 .rh .nb{font-size:11.5px;font-weight:500;color:var(--mute);background:var(--fill);border-radius:980px;padding:1px 9px}
 .rd{margin:2px 0 8px;font-size:13px;color:var(--mute)}
@@ -593,6 +594,9 @@ const pct=x=>(x*100).toFixed(1).replace(/\.0$/,'')+' %';
 
 /* ---------- Register map (ATmega16 datasheet) ---------- */
 const R={};
+/* full register names as the datasheet gives them */
+const FULLREG={SREG:'Status Register',OCR0:'Timer/Counter0 Output Compare Register',GICR:'General Interrupt Control Register',GIFR:'General Interrupt Flag Register',TIMSK:'Timer/Counter Interrupt Mask Register',TIFR:'Timer/Counter Interrupt Flag Register',TWCR:'TWI Control Register',MCUCR:'MCU Control Register',MCUCSR:'MCU Control and Status Register',TCCR0:'Timer/Counter0 Control Register',TCNT0:'Timer/Counter0 Register',SFIOR:'Special Function I/O Register',TCCR1A:'Timer/Counter1 Control Register A',TCCR1B:'Timer/Counter1 Control Register B',TCNT1:'Timer/Counter1 Register',OCR1A:'Timer/Counter1 Output Compare Register A',OCR1B:'Timer/Counter1 Output Compare Register B',ICR1:'Timer/Counter1 Input Capture Register',TCCR2:'Timer/Counter2 Control Register',TCNT2:'Timer/Counter2 Register',OCR2:'Timer/Counter2 Output Compare Register',ASSR:'Asynchronous Status Register',WDTCR:'Watchdog Timer Control Register',UBRRH:'USART Baud Rate Register High',UBRRL:'USART Baud Rate Register Low',UCSRA:'USART Control and Status Register A',UCSRB:'USART Control and Status Register B',UCSRC:'USART Control and Status Register C',UDR:'USART I/O Data Register',EEAR:'EEPROM Address Register',EEDR:'EEPROM Data Register',EECR:'EEPROM Control Register',SPDR:'SPI Data Register',SPSR:'SPI Status Register',SPCR:'SPI Control Register',ACSR:'Analog Comparator Control and Status Register',ADMUX:'ADC Multiplexer Selection Register',ADCSRA:'ADC Control and Status Register A',ADC:'ADC Data Register',TWDR:'TWI Data Register',TWAR:'TWI (Slave) Address Register',TWSR:'TWI Status Register',TWBR:'TWI Bit Rate Register',LFUSE:'Low fuse byte',HFUSE:'High fuse byte'};
+const fullReg=n=>{const m=/^(DDR|PORT|PIN)([A-D])$/.exec(n);return m?({DDR:`Port ${m[2]} Data Direction Register`,PORT:`Port ${m[2]} Data Register`,PIN:`Port ${m[2]} Input Pins Address`})[m[1]]:FULLREG[n]||'';};
 function reg(n,a,bits,r,d,w=8){R[n]={a,b:bits?bits.split(' ').map(x=>x==='-'?'':x):null,r,d,w};}
 reg('SREG',0x3F,'I T H S V N Z C',0,'Status register. Bit I enables all interrupts (sei/cli).');
 reg('OCR0',0x3C,null,0,'Timer0 output compare value, compared with TCNT0 on every timer tick.');
@@ -1404,7 +1408,7 @@ function gen(){const L=[],add=(t,p='',k='')=>L.push([t,p,k]);const F=fcpu(S),fu=
  return L;}
 function hl(t){const i=t.indexOf('//');let c=i>=0?t.slice(0,i):t,m=i>=0?t.slice(i):'';
  if(/^\s*(\/\*|\*)/.test(c))return `<span class="cm">${esc(t)}</span>`;
- let h=/^\s*#/.test(c)?`<span class="pp2">${esc(c)}</span>`:esc(c).replace(/\b([A-Z][A-Z0-9]+)\b|\b(0x[0-9A-Fa-f]+|\d+)\b|\b(void|uint8_t|uint16_t|int|char|while|if|else|return|switch|case|break|default|const|volatile|static|for)\b/g,(x,r,n,k)=>r?(R[r]&&R[r].a!=null?`<span class="rg" title="${esc(r+': '+R[r].d)}">${r}</span>`:BITNAMES.has(r)?`<span class="bt" title="${esc(r+': '+bitDesc(r))}">${r}</span>`:x):n?`<span class="nu">${n}</span>`:`<span class="kw">${k}</span>`);
+ let h=/^\s*#/.test(c)?`<span class="pp2">${esc(c)}</span>`:esc(c).replace(/\b([A-Z][A-Z0-9]+)\b|\b(0x[0-9A-Fa-f]+|\d+)\b|\b(void|uint8_t|uint16_t|int|char|while|if|else|return|switch|case|break|default|const|volatile|static|for)\b/g,(x,r,n,k)=>r?(R[r]&&R[r].a!=null?`<span class="rg" title="${esc(r+(fullReg(r)?' — '+fullReg(r):'')+': '+R[r].d)}">${r}</span>`:BITNAMES.has(r)?`<span class="bt" title="${esc(r+': '+bitDesc(r))}">${r}</span>`:x):n?`<span class="nu">${n}</span>`:`<span class="kw">${k}</span>`);
  return h+(m?`<span class="cm">${esc(m)}</span>`:'');}
 
 /* ---------- Rendering ---------- */
@@ -1546,7 +1550,7 @@ function regHTML(e){const r=R[e.r],w=r.w,nb=r.b?8:w;
   cells+=`<button type="button" class="${cls.join(' ')}" data-bit="${key}"><small>${name||(r.b?'—':bit)}</small><span>${e.rt?'·':val}</span></button>`;}
 
  const val=e.rt?'set at run time':w===16?`${e.v} · 0x${hex(e.v,4)}`:`0x${hex(e.v)} · ${e.v.toString(2).padStart(8,'0')}`;
- return `<div class="reg"><div class="rh"><b title="${esc(r.d)}">${e.r}</b><span class="hx">${val}</span></div><div class="bits${nb===16?' w16':''}">${cells}</div></div>`;}
+ return `<div class="reg"><div class="rh"><b title="${esc(r.d)}">${e.r}</b>${fullReg(e.r)?`<span class="fr">${esc(fullReg(e.r))}</span>`:''}<span class="hx">${val}</span></div><div class="bits${nb===16?' w16':''}">${cells}</div></div>`;}
 
 function drawOut(){const p=PM[S.view],o=B[p.id];if(!$('#iout'))return;
  const code=CODE.filter(x=>x[1]===p.id&&x[2]!=='call').map(x=>x[0]);while(code.length&&!code[0])code.shift();
