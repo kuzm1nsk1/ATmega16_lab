@@ -385,6 +385,7 @@ select.in,.num input,.gr input,.gr select,#pop input,.ddb{border-radius:12px;min
 let LANG='en';try{if(localStorage.getItem('atmega16-lang')==='hr')LANG='hr'}catch(e){}
 const HR={
 /* header, tabs, sidebar */
+'on the selected edge at ICP1':'na odabranom bridu na ICP1','Overflow':'Overflow',
 'Set by the programmer, not by your code':'Postavlja programator, a ne tvoj kod',
 'Open project':'Otvori projekt','Save project':'Spremi projekt','Project opened':'Projekt je otvoren','The project could not be saved here':'Projekt se ovdje ne može spremiti','That file is not an ATmega16 Lab project':'Ta datoteka nije ATmega16 Lab projekt',
 'Undo':'Poništi','Undo (Ctrl+Z)':'Poništi (Ctrl+Z)','Redo':'Ponovi','Redo (Ctrl+Y)':'Ponovi (Ctrl+Y)','Reset: start again with a blank chip':'Reset: kreni ispočetka s praznim čipom',
@@ -551,6 +552,8 @@ const HRP=[
  ['Baud error is {0} % — above about 2 % communication fails. Try another baud rate, double speed, or a crystal such as 7.3728 or 14.7456 MHz.','Pogreška baud ratea je {0} % — iznad približno 2 % komunikacija ne radi. Probaj drugi baud rate, dvostruku brzinu ili kristal poput 7.3728 ili 14.7456 MHz.'],
  ['Even the slowest SPI clock ({0}) is faster than {1}. Use a lower F_CPU.','I najsporiji SPI takt ({0}) brži je od {1}. Koristi niži F_CPU.'],
  ['I/O address {0} · memory address {1}','I/O adresa {0} · memorijska adresa {1}'],
+ ['when TCNT{0} = OCR{1}','kad je TCNT{0} jednak OCR{1}'],
+ ['when TCNT{0} passes {1}','kad TCNT{0} prijeđe {1}'],
  ['{0} is too fast for a {1} CPU clock: the CPU must run at least 36× faster than SCL.','{0} je prebrzo za takt procesora {1}: procesor mora raditi barem 36× brže od SCL-a.'],
  ['The ADC clock is {0}. For full 10-bit accuracy keep it between 50 and 200 kHz.','ADC takt je {0}. Za punu 10-bitnu točnost drži ga između 50 i 200 kHz.'],
  ['The trigger source is off. Turn on {0}, or conversions never start.','Izvor okidanja je isključen. Uključi {0}, inače pretvorbe neće krenuti.'],
@@ -1370,6 +1373,13 @@ function timerResult(p,o,s){const m=Object.fromEntries(o.met),D=p.id==='t2'?D2:D
  if(m.Target){out.push(['Target',m.Target]);if(m.Error&&m.Error!=='0 %'){if(actual&&actual!==m.Target)out.push(['Actual',actual]);out.push(['Error',m.Error]);}}
  else if(actual)out.push([m['PWM frequency']?'PWM frequency':sq?'Frequency':'Interrupt every',actual]);
  for(const k of ['Duty cycle','OC1A duty','OC1B duty'])if(m[k]&&m[k]!=='output off')out.push([k==='Duty cycle'?'Duty cycle':k,m[k]]);
+ /* which interrupts will fire, and when (the vector name is the one used in main.c) */
+ const n=p.id.slice(1),T=`TIMER${n}`,top=n==='1'?65535:255,I=[];
+ if(n==='1'){if(s.cmpa)I.push(['Compare match A',`${T}_COMPA_vect`,'when TCNT1 = OCR1A']);if(s.cmpb)I.push(['Compare match B',`${T}_COMPB_vect`,'when TCNT1 = OCR1B']);}
+ else if(s.cmp)I.push(['Compare match',`${T}_COMP_vect`,`when TCNT${n} = OCR${n}`]);
+ if(s.ovf)I.push(['Overflow',`${T}_OVF_vect`,`when TCNT${n} passes ${top}`]);
+ if(n==='1'&&s.capt)I.push(['Input capture',`${T}_CAPT_vect`,'on the selected edge at ICP1']);
+ for(const i of I)out.push(['Interrupt',i.join(' · ')]);
  return out;}
 function compute(){const AW={},AM={};
  for(const p of PER){if(!active(p))continue;const s=S.p[p.id];
