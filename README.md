@@ -12,7 +12,6 @@ A teaching tool for learning register programming on the ATmega16 microcontrolle
 - Click a bit to flip it and the settings update to match
 - Generated C code for `avr-gcc`
 - English and Croatian, light and dark mode
-- Save a project to a file and open it again
 
 ## How to use
 
@@ -20,7 +19,7 @@ A teaching tool for learning register programming on the ATmega16 microcontrolle
 2. Set what you want it to do in its tab.
 3. Switch to **Code** and copy `main.c`.
 
-The app starts with a blank chip every time. Use **Save project** to keep your work.
+The app starts with a blank chip every time. Nothing is saved between visits.
 
 ## Run it offline
 
