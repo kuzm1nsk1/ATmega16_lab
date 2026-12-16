@@ -303,7 +303,8 @@ section.out h3 .btn{margin-left:auto;min-height:30px;font-size:13px;letter-spaci
 .pinfo .tl{display:grid;grid-template-columns:80px 1fr;gap:8px;margin-top:6px;font-size:13px;color:var(--mute)}
 .pinfo .tl span{font-weight:600;color:var(--ink)}
 
-.ctop{display:flex;justify-content:center;padding:14px 14px 0;position:relative;z-index:1}
+.ctop{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 14px 0;position:relative;z-index:1}
+.ctop .exb{width:auto;flex:none;max-width:100%}
 .ctop .seg{flex:none;width:auto}.ctop .seg button{flex:none;padding:0 16px}
 
 /* ---------- Rounded dropdown ---------- */
@@ -366,7 +367,7 @@ select.in,.num input,.gr input,.gr select,#pop input,.ddb{border-radius:12px;min
 
  <div class="tools"><button class="btn ico" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
  <button class="btn ico" id="redo" title="Redo (Ctrl+Y)" aria-label="Redo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
- <button class="btn ico" id="reset" title="Reset: start again with a blank chip" aria-label="Reset"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg></button></div>
+ <button class="btn ico" id="reset" title="Reset: back to the starting setup from the book" aria-label="Reset"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg></button></div>
  <a class="btn" id="datasheet" href="https://ww1.microchip.com/downloads/en/DeviceDoc/doc2466.pdf" target="_blank" rel="noopener noreferrer" title="Open the official ATmega16 datasheet (PDF, needs internet)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg><span>Datasheet</span></a>
 
  <div class="modesw langsw" role="group" aria-label="Language / Jezik" data-nolang><button type="button" data-lang="hr" title="Hrvatski">HR</button><button type="button" data-lang="en" title="English">EN</button></div>
@@ -548,6 +549,9 @@ const HRP=[
  ['{0} is too long for Timer1 at this clock; the longest is {1}. Count several interrupts in software.','{0} je predugo za Timer1 uz ovaj takt; najdulje je {1}. Broji više prekida u programu.'],
  ['{0} is too high; the highest is {1}.','{0} je previsoko; najviše je {1}.'],['{0} is too low; the lowest is {1}.','{0} je prenisko; najniže je {1}.'],['{0} is too short; the shortest is {1}.','{0} je prekratko; najkraće je {1}.'],
  ['An 8-bit timer cannot make {0} at this clock; the closest is {1}. Use Timer1 for an exact PWM frequency.','8-bitni timer ne može dati {0} uz ovaj takt; najbliže je {1}. Za točnu PWM frekvenciju koristi Timer1.'],
+ ['Normal mode cannot make {0}; the closest is {1}. Use CTC for an exact time.','Normal način ne može dati {0}; najbliže je {1}. Za točno vrijeme koristi CTC.'],
+ ['Normal mode cannot make {0}; the closest is {1}. Use CTC for an exact frequency.','Normal način ne može dati {0}; najbliže je {1}. Za točnu frekvenciju koristi CTC.'],
+ ['A 50 % square wave on OC{0} ({1}). The pin toggles on every match.','Pravokutni signal 50 % na OC{0} ({1}). Pin se prebacuje pri svakom matchu.'],
  ['In CTC mode TCNT{0} restarts at OCR{1} and never reaches 255, so the overflow interrupt will not fire. Use the compare match interrupt.','U CTC načinu TCNT{0} se vraća na OCR{1} i nikad ne dolazi do 255, pa se overflow prekid neće dogoditi. Koristi compare match prekid.'],
  ['OCR1A ({0}) is above TOP ({1}): compare A never happens.','OCR1A ({0}) je iznad TOP-a ({1}): compare A se nikad ne događa.'],['OCR1B ({0}) is above TOP ({1}): compare B never happens.','OCR1B ({0}) je iznad TOP-a ({1}): compare B se nikad ne događa.'],
  ['Baud error is {0} % — above about 2 % communication fails. Try another baud rate, double speed, or a crystal such as 7.3728 or 14.7456 MHz.','Pogreška baud ratea je {0} % — iznad približno 2 % komunikacija ne radi. Probaj drugi baud rate, dvostruku brzinu ili kristal poput 7.3728 ili 14.7456 MHz.'],
@@ -770,6 +774,16 @@ const T1M=[[0,'Normal (TOP 0xFFFF)','normal',0xFFFF],[4,'CTC, TOP = OCR1A','ctc'
 {const rows=[];for(let m=0;m<16;m++){const e=T1M.find(x=>x[0]===m);rows.push([m.toString(2).padStart(4,'0'),e?e[1]:'Reserved']);}
  if(!HR['Reserved'])HR['Reserved']='Rezervirano';
  if(!HR['Register'])HR['Register']='Registar';
+ for(const [k,v] of Object.entries({
+  'Calls an interrupt at a fixed rate. The app picks the prescaler and the compare value for the closest match.':'Poziva prekid zadanom brzinom. Aplikacija bira prescaler i vrijednost usporedbe za najbližu vrijednost.',
+  'Interrupt on every overflow (every 256 ticks). Only a few times are possible: the app picks the prescaler with the closest one.':'Prekid pri svakom overflowu (svakih 256 taktova). Moguće je samo nekoliko vremena: aplikacija bira prescaler s najbližim.',
+  'Interrupt on every overflow (every 65536 ticks). Only a few times are possible: the app picks the prescaler with the closest one.':'Prekid pri svakom overflowu (svakih 65536 taktova). Moguće je samo nekoliko vremena: aplikacija bira prescaler s najbližim.',
+  'Auto picks fast or phase-correct PWM, whichever gets closest to your frequency.':'Auto bira fast ili phase-correct PWM, što god je bliže traženoj frekvenciji.',
+  'Calls an interrupt at a fixed rate. The app uses the smallest prescaler that fits, for the best accuracy.':'Poziva prekid zadanom brzinom. Aplikacija koristi najmanji prescaler koji stane, za najbolju točnost.',
+  'PWM with an exact frequency. ICR1 is TOP, with the smallest prescaler that fits, which gives the finest duty-cycle steps.':'PWM s točnom frekvencijom. ICR1 je TOP, uz najmanji prescaler koji stane, što daje najfinije korake duty cyclea.',
+  'Toggles the pin on every overflow, so the frequency is the overflow rate ÷ 2. Only a few frequencies are possible: the app picks the prescaler with the closest one.':'Pin se prebacuje pri svakom overflowu, pa je frekvencija pola brzine overflowa. Moguće je samo nekoliko frekvencija: aplikacija bira prescaler s najbližom.',
+  'A 50 % square wave on OC1A (PD5). The pin toggles on every match.':'Pravokutni signal 50 % na OC1A (PD5). Pin se prebacuje pri svakom matchu.',
+  'Auto':'Auto','Phase & freq.':'Phase & freq.'}))if(!HR[k])HR[k]=v;
  const en=`Waveform mode, WGM13:10 (WGM13:12 in TCCR1B, WGM11:10 in TCCR1A): ${rows.map(r=>r[0]+' '+r[1]).join('; ')}.`;
  DS.WGM13=DS.WGM12=DS.WGM11=DS.WGM10=en;delete GRP.WGM13;delete GRP.WGM12;delete GRP.WGM11;delete GRP.WGM10;
  HR[en]=`Waveform način, WGM13:10 (WGM13:12 u TCCR1B, WGM11:10 u TCCR1A): ${rows.map(r=>r[0]+' '+tr(r[1])).join('; ')}.`;}
@@ -832,7 +846,7 @@ function t8(n){const T2=n==='2',D=T2?D2:D0,pin=T2?'PD7':'PB3',P=pin[1],ddb='DD'+
   if(s.cmp)o.isr(`TIMER${n}_COMP_vect`,[['',`compare match${ev}`],toggleHint(S)]);
   if(s.ovf)o.isr(`TIMER${n}_OVF_vect`,[['',`overflow${ev}`],toggleHint(S)]);
   o.met.push(['Timer clock',N?fmtHz(F/N):'external']);if(N)o.met.push(['One tick',fmtT(tick)]);
-  if(N){if(m==='normal')o.met.push(['Overflow every',fmtT(per)],['Overflow rate',fmtHz(1/per)]);
+  if(N){if(m==='normal'){o.met.push(['Overflow every',fmtT(per)],['Overflow rate',fmtHz(1/per)]);if(com===1)o.met.push([`Square wave on OC${n}`,fmtHz(1/per/2)]);}
    else if(m==='ctc'){o.met.push(['Match every',fmtT(per)],['Match rate',fmtHz(1/per)]);if(com===1)o.met.push([`Square wave on OC${n}`,fmtHz(1/per/2)]);}
    else o.met.push(['PWM frequency',fmtHz(1/per)],['Duty cycle',com?pct(dd):'output off']);}
   if(!N)o.note.push(`The timer counts edges on T0 (PB0), so timing depends on your external signal.`);
@@ -841,11 +855,13 @@ function t8(n){const T2=n==='2',D=T2?D2:D0,pin=T2?'PD7':'PB3',P=pin[1],ddb='DD'+
   if(!pwm&&!com&&!s.cmp&&!s.ovf)o.note.push('The timer runs, but nothing uses it yet: enable an interrupt or an output.');
   if(T2&&s.async)o.note.push('With the watch crystal, prescaler 128 in normal mode gives exactly one overflow per second: a real-time clock.');},
  sf(s){const g=[...GOAL8];if(T2)g.push(['rtc','1 s clock']);
-  const H={tick:`Calls an interrupt at a fixed rate. The app picks CTC mode, the prescaler and OCR${n} for the closest match.`,
+  const H={tick:'Calls an interrupt at a fixed rate. The app picks the prescaler and the compare value for the closest match.',
    pwm:`A PWM signal on OC${n} (${pin}). An 8-bit timer can make only a few PWM frequencies, so the app picks the closest one.`,
-   square:`A 50 % square wave on OC${n} (${pin}). The app uses CTC mode and lets the pin toggle on every match.`,
+   square:`A 50 % square wave on OC${n} (${pin}). The pin toggles on every match.`,
    rtc:'Runs from a 32.768 kHz watch crystal on TOSC1/TOSC2 (PC6, PC7) and overflows exactly once per second: a real-time clock that keeps running in power-save sleep.'};
   const f=[{k:'goal',l:'Generate',t:'seg',o:g,h:H[s.goal]}];
+  if(s.goal==='tick'||s.goal==='square')f.push({k:'pm',l:'Mode',t:'seg',o:[['ctc','CTC'],['normal','Normal']],h:s.pm==='normal'&&s.goal==='square'?'Toggles the pin on every overflow, so the frequency is the overflow rate ÷ 2. Only a few frequencies are possible: the app picks the prescaler with the closest one.':s.pm==='normal'?'Interrupt on every overflow (every 256 ticks). Only a few times are possible: the app picks the prescaler with the closest one.':MH8.ctc});
+  if(s.goal==='pwm')f.push({k:'pm',l:'Mode',t:'seg',o:[['auto','Auto'],['fast','Fast PWM'],['pc','Phase correct']],h:s.pm==='fast'?MH8.fast:s.pm==='pc'?MH8.pc:'Auto picks fast or phase-correct PWM, whichever gets closest to your frequency.'});
   if(s.goal==='tick')f.push({k:'every',tog:{k:'by',o:[['t','Time'],['f','Frequency']]},l:s.by==='f'?'Interrupt frequency':'Interrupt every',t:'num',min:0,step:'any',ku:'unit',units:s.by==='f'?FUNITS:UNITS});
   if(s.goal==='pwm')f.push({k:'freq',l:'PWM frequency',t:'num',min:0,step:'any',ku:'funit',units:FUNITS},{k:'duty',l:'Duty cycle',t:'num',min:0,max:100,step:'any',u:'%'});
   if(s.goal==='square')f.push({k:'freq',l:'Frequency',t:'num',min:0,step:'any',ku:'funit',units:FUNITS});
@@ -854,6 +870,13 @@ function t8(n){const T2=n==='2',D=T2?D2:D0,pin=T2?'PD7':'PB3',P=pin[1],ddb='DD'+
   if(T2&&s.goal==='rtc'){Object.assign(s,{async:1,mode:'normal',cs:'5',ocr:0,com:'0',cmp:0,ovf:1});return {W,M};}
   if(T2)s.async=0;
   const F=fcpu(S),Nmax=Math.max(...D);
+  if((s.goal==='tick'||s.goal==='square')&&s.pm==='normal'){const sq=s.goal==='square',f=sq?freqHz(s):1/tickT(s),dv=sq?512:256;
+   if(!(f>0)||!isFinite(f)){W.push(sq?'Enter a frequency.':'Enter how often the interrupt should happen.');return {W,M};}
+   let b=null;D.forEach((N,cs)=>{if(!N)return;const a=F/(N*dv),e=Math.abs(a-f)/f;if(!b||e<b.e-1e-12)b={cs,a,e};});
+   Object.assign(s,{mode:'normal',cs:String(b.cs),ocr:0,com:sq?'1':'0',cmp:0,ovf:sq?0:1});
+   const hz=sq||s.by==='f';M.push(['Target',hz?fmtHz(f):fmtT(1/f)],['Actual',hz?fmtHz(b.a):fmtT(1/b.a)],['Error',pct(b.e)]);
+   if(b.e>0.1)W.push(sq?`Normal mode cannot make ${fmtHz(f)}; the closest is ${fmtHz(b.a)}. Use CTC for an exact frequency.`:`Normal mode cannot make ${fmtT(1/f)}; the closest is ${fmtT(1/b.a)}. Use CTC for an exact time.`);
+   return {W,M};}
   if(s.goal!=='pwm'){const sq=s.goal==='square',f=sq?freqHz(s):1/tickT(s);
    if(!(f>0)||!isFinite(f)){W.push(sq?'Enter a frequency.':'Enter how often the interrupt should happen.');return {W,M};}
    const fm=sq?2*f:f;let r=findTop(F,fm,D,255,'ctc');const fit=!!r;
@@ -863,7 +886,7 @@ function t8(n){const T2=n==='2',D=T2?D2:D0,pin=T2?'PD7':'PB3',P=pin[1],ddb='DD'+
    Object.assign(s,{mode:'ctc',cs:String(r.cs),ocr:r.top,com:sq?'1':'0',cmp:sq?0:1,ovf:0});
    const a=F/(D[r.cs]*(r.top+1))/(sq?2:1),hz=sq||s.by==='f';M.push(['Target',hz?fmtHz(f):fmtT(1/f)],['Actual',hz?fmtHz(a):fmtT(1/a)],['Error',pct(Math.abs(a-f)/f)]);return {W,M};}
   const f=freqHz(s);if(!(f>0)||!isFinite(f)){W.push('Enter a PWM frequency.');return {W,M};}
-  let b=null;D.forEach((N,cs)=>{if(!N)return;for(const [m,dv] of [['fast',256],['pc',510]]){const a=F/(N*dv),e=Math.abs(a-f)/f;if(!b||e<b.e-1e-12)b={m,cs,a,e};}});
+  let b=null;D.forEach((N,cs)=>{if(!N)return;for(const [m,dv] of [['fast',256],['pc',510]].filter(x=>s.pm==='auto'||x[0]===s.pm)){const a=F/(N*dv),e=Math.abs(a-f)/f;if(!b||e<b.e-1e-12)b={m,cs,a,e};}});
   const d=clampPct(s.duty);
   Object.assign(s,{mode:b.m,cs:String(b.cs),ocr:cl(b.m==='fast'?Math.round(d*256)-1:Math.round(d*255),0,255),com:'2',cmp:0,ovf:0});
   /* fast PWM cannot reach 0 % non-inverted (one tick stays high); inverted with OCR = TOP is constantly low */
@@ -872,9 +895,10 @@ function t8(n){const T2=n==='2',D=T2?D2:D0,pin=T2?'PD7':'PB3',P=pin[1],ddb='DD'+
   if(b.e>0.1)W.push(`An 8-bit timer cannot make ${fmtHz(f)} at this clock; the closest is ${fmtHz(b.a)}. Use Timer1 for an exact PWM frequency.`);
   return {W,M};},
  infer(s,S){if(T2&&+s.async){s.goal='rtc';return;}const F=fcpu(S),N=D[+s.cs],ocr=cl(s.ocr,0,255),com=+s.com;if(!N)return;
-  if((s.mode==='fast'||s.mode==='pc')&&com){s.goal='pwm';setFreq(s,F/((s.mode==='pc'?510:256)*N));let d=s.mode==='fast'?(ocr+1)/256:ocr/255;if(com===3)d=1-d;s.duty=sig(d*100,3);return;}
-  if(s.mode==='ctc'&&com===1){s.goal='square';setFreq(s,F/(2*N*(ocr+1)));return;}
-  s.goal='tick';setEvery(s,(s.mode==='ctc'?ocr+1:256)*N/F);},
+  if((s.mode==='fast'||s.mode==='pc')&&com){s.goal='pwm';s.pm=s.mode;setFreq(s,F/((s.mode==='pc'?510:256)*N));let d=s.mode==='fast'?(ocr+1)/256:ocr/255;if(com===3)d=1-d;s.duty=sig(d*100,3);return;}
+  if(s.mode==='ctc'&&com===1){s.goal='square';s.pm='ctc';setFreq(s,F/(2*N*(ocr+1)));return;}
+  if(s.mode==='normal'&&com===1){s.goal='square';s.pm='normal';setFreq(s,F/(2*N*256));return;}
+  s.goal='tick';s.pm=s.mode==='normal'?'normal':'ctc';setEvery(s,(s.mode==='ctc'?ocr+1:256)*N/F);},
  pins(s){const r=[];if(+s.com)r.push([pin,'OC'+n]);if(!T2&&+s.cs>=6)r.push(['PB0','T0']);if(T2&&s.async)r.push(['PC6','TOSC1'],['PC7','TOSC2']);return r;},
  status(s,S){const N=D[+s.cs],F=clk(s,S),ocr=cl(s.ocr,0,255);if(!N)return 'external clock';const per=(s.mode==='pc'?510:s.mode==='ctc'?ocr+1:256)*N/F;return `${MODE8[s.mode]} · ${fmtHz(1/per)}`;}
  };}
@@ -897,8 +921,7 @@ const PER=[
 {id:'jtag',name:'JTAG',short:'JTAG',grp:'sys',fixed:1,fn:'jtag_disable',
  intro:'JTAG is a debugging interface. It is switched ON at the factory and takes over PC2–PC5, so those pins do not work as normal I/O until you turn it off.',
  def:{st:'on'},
- sf:()=>[{k:'st',l:'JTAG interface',t:'seg',o:[['on','On (factory)'],['code','Off: use PC2–PC5 as I/O']],h:'JTAG is only needed for a hardware debugger. Turn it off to use PC2–PC5 as normal pins.'}],
- apply(s){if(s.st==='fuse')s.st='code';},
+ sf:()=>[{k:'st',l:'JTAG interface',t:'seg',o:[['on','On (factory)'],['code','Off in code'],['fuse','Off by fuse']],h:'“Off in code” frees PC2–PC5 when your program starts. “Off by fuse” frees them permanently, but then you cannot debug over JTAG.'}],
  fields:()=>[{k:'st',l:'JTAG interface',t:'seg',o:[['on','On (factory)'],['code','Off in code'],['fuse','Off by fuse']],h:'“Off in code” frees PC2–PC5 when your program starts. “Off by fuse” frees them permanently, but then you cannot debug over JTAG.'}],
  build(s,o){if(s.st==='code'){o.own('MCUCSR','JTD');o.c('uint8_t mcucsr = MCUCSR | (1 << JTD);','keeps the reset flags and ISC2');o.x('MCUCSR',0x80,'mcucsr','1st write of JTD');o.c('MCUCSR = mcucsr;','2nd write within 4 cycles: JTAG is off');o.note.push('The two writes must follow each other within 4 clock cycles — a safety feature, so JTAG cannot be switched off by accident.');}
   if(s.st==='on')o.note.push('PC2–PC5 belong to JTAG. Using them as I/O will not work until JTAG is off.');
@@ -1000,7 +1023,9 @@ const PER=[
 {id:'t1',name:'Timer1',short:'Timer1',grp:'tim',fn:'timer1_init',
  intro:'16-bit counter (0–65535) with two PWM outputs (OC1A, OC1B) and input capture for measuring time. The most flexible timer.',
  def:{on:0,mode:'4',cs:'4',ocra:31249,ocrb:0,icr:19999,comA:'0',comB:'0',cmpa:1,cmpb:0,ovf:0,capt:0,ices:'1',icnc:0,target:1,funit:'Hz',goal:'tick',every:1,unit:'s',freq:1000,duty:50,dutyB:50,chan:'A'},
- sf(s){const f=[{k:'goal',l:'Generate',t:'seg',o:GOAL8,h:{tick:'Calls an interrupt at a fixed rate. The app uses CTC mode 4 and the smallest prescaler that fits, for the best accuracy.',pwm:'PWM with an exact frequency. The app uses fast PWM mode 14 with ICR1 as TOP and the smallest prescaler, which gives the finest duty-cycle steps.',square:'A 50 % square wave on OC1A (PD5). The app uses CTC mode and lets the pin toggle on every match.'}[s.goal]}];
+ sf(s){const f=[{k:'goal',l:'Generate',t:'seg',o:GOAL8,h:{tick:'Calls an interrupt at a fixed rate. The app uses the smallest prescaler that fits, for the best accuracy.',pwm:'PWM with an exact frequency. ICR1 is TOP, with the smallest prescaler that fits, which gives the finest duty-cycle steps.',square:'A 50 % square wave on OC1A (PD5). The pin toggles on every match.'}[s.goal]}];
+  if(s.goal==='tick'||s.goal==='square')f.push({k:'pm',l:'Mode',t:'seg',o:[['ctc','CTC'],['normal','Normal']],h:s.pm==='normal'&&s.goal==='square'?'Toggles the pin on every overflow, so the frequency is the overflow rate ÷ 2. Only a few frequencies are possible: the app picks the prescaler with the closest one.':s.pm==='normal'?'Interrupt on every overflow (every 65536 ticks). Only a few times are possible: the app picks the prescaler with the closest one.':MH16.ctc});
+  if(s.goal==='pwm')f.push({k:'pm',l:'Mode',t:'seg',o:[['fast','Fast PWM'],['pc','Phase correct'],['pfc','Phase & freq.']],h:MH16[s.pm==='pc'||s.pm==='pfc'?s.pm:'fast']});
   if(s.goal==='tick')f.push({k:'every',tog:{k:'by',o:[['t','Time'],['f','Frequency']]},l:s.by==='f'?'Interrupt frequency':'Interrupt every',t:'num',min:0,step:'any',ku:'unit',units:s.by==='f'?FUNITS:UNITS});
   if(s.goal==='pwm'){f.push({k:'freq',l:'PWM frequency',t:'num',min:0,step:'any',ku:'funit',units:FUNITS},{k:'chan',l:'Output pins',t:'seg',o:[['A','OC1A · PD5'],['B','OC1B · PD4'],['AB','Both']]});
    if(s.chan.includes('A'))f.push({k:'duty',l:s.chan==='AB'?'Duty cycle OC1A':'Duty cycle',t:'num',min:0,max:100,step:'any',u:'%'});
@@ -1010,24 +1035,29 @@ const PER=[
  apply(s,S){const W=[],M=[],F=fcpu(S),sq=s.goal==='square',pw=s.goal==='pwm',tk=s.goal==='tick';
   const f=tk?1/tickT(s):freqHz(s);
   if(!(f>0)||!isFinite(f)){W.push(tk?'Enter how often the interrupt should happen.':'Enter a frequency.');return {W,M};}
-  const fm=sq?2*f:f;let r=findTop(F,fm,D0,65535,'ctc');const fit=!!r;
+  if((tk||sq)&&s.pm==='normal'){let b=null;D0.forEach((N,cs)=>{if(!N)return;const a=F/(N*65536*(sq?2:1)),e=Math.abs(a-f)/f;if(!b||e<b.e-1e-12)b={cs,a,e};});
+   Object.assign(s,{mode:'0',cs:String(b.cs),ocra:0,comA:sq?'1':'0',comB:'0',cmpa:0,cmpb:0,ovf:sq?0:1,capt:0});
+   const hz=sq||s.by==='f';M.push(['Target',hz?fmtHz(f):fmtT(1/f)],['Actual',hz?fmtHz(b.a):fmtT(1/b.a)],['Error',pct(b.e)]);
+   if(b.e>0.1)W.push(sq?`Normal mode cannot make ${fmtHz(f)}; the closest is ${fmtHz(b.a)}. Use CTC for an exact frequency.`:`Normal mode cannot make ${fmtT(1/f)}; the closest is ${fmtT(1/b.a)}. Use CTC for an exact time.`);
+   return {W,M};}
+  const ph=pw&&(s.pm==='pc'||s.pm==='pfc'),fm=sq?2*f:f;let r=findTop(F,fm,D0,65535,ph?'pc':'ctc');const fit=!!r;
   if(!r){const lo=F/(1024*65536),slow=fm<lo;r=slow?{cs:5,top:65535}:{cs:1,top:1};
    W.push(tk?(slow?`${fmtT(1/f)} is too long for Timer1 at this clock; the longest is ${fmtT(1/lo)}. Count several interrupts in software.`:`${fmtT(1/f)} is too short; the shortest is ${fmtT(2/F)}.`)
     :(slow?`${fmtHz(f)} is too low; the lowest is ${fmtHz(lo/(sq?2:1))}.`:`${fmtHz(f)} is too high; the highest is ${fmtHz(F/(sq?4:2))}.`));}
-  const top=r.top,cs=String(r.cs),a=F/(D0[r.cs]*(top+1))/(sq?2:1);
-  if(pw){const A=s.chan.includes('A'),Bc=s.chan.includes('B'),oc=d=>cl(Math.round(clampPct(d)*(top+1))-1,0,top);
-   Object.assign(s,{mode:'14',cs,icr:top,comA:A?'2':'0',comB:Bc?'2':'0',cmpa:0,cmpb:0,ovf:0,capt:0});if(A)s.ocra=oc(s.duty);if(Bc)s.ocrb=oc(s.dutyB);
-   if(A&&!clampPct(s.duty)){s.comA='3';s.ocra=top;}if(Bc&&!clampPct(s.dutyB)){s.comB='3';s.ocrb=top;}   /* real 0 %: see Timer0 */
+  const top=r.top,cs=String(r.cs),a=ph?F/(2*D0[r.cs]*top):F/(D0[r.cs]*(top+1))/(sq?2:1);
+  if(pw){const A=s.chan.includes('A'),Bc=s.chan.includes('B'),oc=d=>ph?cl(Math.round(clampPct(d)*top),0,top):cl(Math.round(clampPct(d)*(top+1))-1,0,top);
+   Object.assign(s,{mode:ph?(s.pm==='pc'?'10':'8'):'14',cs,icr:top,comA:A?'2':'0',comB:Bc?'2':'0',cmpa:0,cmpb:0,ovf:0,capt:0});if(A)s.ocra=oc(s.duty);if(Bc)s.ocrb=oc(s.dutyB);
+   if(!ph){if(A&&!clampPct(s.duty)){s.comA='3';s.ocra=top;}if(Bc&&!clampPct(s.dutyB)){s.comB='3';s.ocrb=top;}}   /* real 0 %: see Timer0 */
    M.push(['Target',fmtHz(f)],['Actual',fmtHz(a)],['Error',pct(Math.abs(a-f)/f)],['Duty-cycle steps',String(top+1)]);}
   else{Object.assign(s,{mode:'4',cs,ocra:top,comA:sq?'1':'0',comB:'0',cmpa:sq?0:1,cmpb:0,ovf:0,capt:0});const hz=sq||s.by==='f';M.push(['Target',hz?fmtHz(f):fmtT(1/f)],['Actual',hz?fmtHz(a):fmtT(1/a)],['Error',pct(Math.abs(a-f)/f)]);}
   return {W,M};},
  infer(s,S){const I=t1i(s),N=D0[+s.cs],F=fcpu(S),ca=+s.comA,cb=+s.comB;if(!N)return;
   const per=(I.kind==='pc'||I.kind==='pfc'?2*I.top:I.top+1)*N/F;if(!(per>0))return;
-  if(I.pwm&&(ca>=2||cb>=2)){s.goal='pwm';setFreq(s,1/per);s.chan=ca>=2&&cb>=2?'AB':ca>=2?'A':'B';
+  if(I.pwm&&(ca>=2||cb>=2)){s.goal='pwm';s.pm=I.kind;setFreq(s,1/per);s.chan=ca>=2&&cb>=2?'AB':ca>=2?'A':'B';
    const du=(v,c)=>{const x=Math.min(1,I.kind==='fast'?(v+1)/(I.top+1):v/I.top);return sig((c===3?1-x:x)*100,3);};
    if(ca>=2)s.duty=du(cl(s.ocra,0,65535),ca);if(cb>=2)s.dutyB=du(cl(s.ocrb,0,65535),cb);return;}
-  if(I.kind==='ctc'&&ca===1){s.goal='square';setFreq(s,1/per/2);return;}
-  s.goal='tick';setEvery(s,per);},
+  if((I.kind==='ctc'||I.kind==='normal')&&ca===1){s.goal='square';s.pm=I.kind==='normal'?'normal':'ctc';setFreq(s,1/per/2);return;}
+  s.goal='tick';s.pm=I.kind==='normal'?'normal':'ctc';setEvery(s,per);},
  fields(s,S){const I=t1i(s),F=fcpu(S),f=[];
   const grp=(g,ms)=>({g,o:ms.map(m=>{const x=T1M.find(y=>y[0]===m);return [String(m),`${x[1]}  (mode ${m})`]})});
   f.push({k:'mode',l:'Waveform mode',t:'sel',o:[grp('Counting',[0,4,12]),grp('Fast PWM',[5,6,7,14,15]),grp('Phase-correct PWM',[1,2,3,10,11]),grp('Phase & frequency correct PWM',[8,9])],h:MH16[I.kind]});
@@ -1064,7 +1094,7 @@ const PER=[
   if(s.ovf)o.isr('TIMER1_OVF_vect',[['',`overflow${ev}`]]);
   if(s.capt)o.isr('TIMER1_CAPT_vect',[['uint16_t stamp = ICR1;','TCNT1 value at the moment of the edge'],['(void)stamp;','use the value here']]);
   o.met.push(['Timer clock',N?fmtHz(F/N):'external'],['TOP',String(top)]);
-  if(N){if(kind==='normal')o.met.push(['Overflow every',fmtT(per)],['Overflow rate',fmtHz(1/per)]);
+  if(N){if(kind==='normal'){o.met.push(['Overflow every',fmtT(per)],['Overflow rate',fmtHz(1/per)]);if(ca===1||cb===1)o.met.push(['Square wave',fmtHz(1/per/2)]);}
    else if(kind==='ctc'){o.met.push(['Match every',fmtT(per)],['Match rate',fmtHz(1/per)]);if(ca===1||cb===1)o.met.push(['Square wave',fmtHz(1/per/2)]);}
    else{o.met.push(['PWM frequency',fmtHz(1/per)],['PWM period',fmtT(per)]);if(ca&&ca!==1)o.met.push(['OC1A duty',pct(duty(A,ca))],['OC1A pulse',fmtT(duty(A,ca)*per)]);if(cb)o.met.push(['OC1B duty',pct(duty(Bv,cb))],['OC1B pulse',fmtT(duty(Bv,cb)*per)]);if(ca===1)o.met.push(['Square wave on OC1A',fmtHz(1/per/2)]);}}
   if(kind!=='normal'&&ts!=='A'&&(ca||s.cmpa)&&A>top)o.warn.push(`OCR1A (${A}) is above TOP (${top}): compare A never happens.`);
@@ -1282,8 +1312,42 @@ const GM=[['','Not used'],['in','Input'],['inpu','Input, pull-up'],['out0','Outp
 const clone=x=>JSON.parse(JSON.stringify(x));
 /* every visit starts with a blank chip: factory clock (1 MHz internal RC), nothing enabled */
 function blank(){const S={view:'pin',pkg:'dip',p:{}};for(const p of PER)S.p[p.id]=clone(p.def);return S;}
+/* ---------- The board from the book "Mikroračunala" (VTŠ Bjelovar) ----------
+   Internal oscillator at 8 MHz (Low fuse 0xE4, High fuse 0xD9: JTAG off), red, yellow, green and white LED on PB7…PB4,
+   push buttons to GND on PB3…PB0 (pull-ups on), buzzer on PD2, LCD on PC0…PC3 + PD5/PD7, potentiometer on PA5, NTC on PA6. */
+const LEDS=[['PB7','out0','Red LED'],['PB6','out0','Yellow LED'],['PB5','out0','Green LED'],['PB4','out0','White LED']],
+ BTNS=[['PB3','inpu','Button 3'],['PB2','inpu','Button 2'],['PB1','inpu','Button 1'],['PB0','inpu','Button 0']],
+ LCDP=[['PC0','out0','LCD D4'],['PC1','out0','LCD D5'],['PC2','out0','LCD D6'],['PC3','out0','LCD D7'],['PD5','out0','LCD RS'],['PD7','out0','LCD E']],
+ SEGP=[['PC1','out1','Segment a'],['PC3','out1','Segment b'],['PC6','out1','Segment c'],['PC4','out1','Segment d'],['PC5','out1','Segment e'],['PC0','out1','Segment f'],['PC2','out1','Segment g'],['PC7','out1','Segment p'],
+  ['PD4','out1','Digit 1'],['PD5','out1','Digit 2'],['PD6','out1','Digit 3'],['PD7','out1','Digit 4']];
+const exPins=(S,l)=>l.forEach(([p,m,t])=>{S.p.gpio.pins[p]={m,label:t};}),exDrop=(S,...l)=>l.forEach(p=>{delete S.p.gpio.pins[p];}),exOn=(S,id,o)=>Object.assign(S.p[id],{on:1},o);
+function bookStart(){const S=blank();S.p.clock.src='int8';S.p.jtag.st='fuse';exPins(S,LEDS);exPins(S,BTNS);return S;}
+/* the book's exercises as ready setups: [chapter, Croatian chapter, [[id, name, Croatian name, change], …]] */
+const EX=[
+ ['Start','Početak',[['start','Starting setup: LEDs and buttons','Početne postavke: LED diode i tipkala',()=>{}],['blank','Empty chip','Prazan čip',null]]],
+ ['Chapter 4 · Digital outputs and inputs','Poglavlje 4 · Digitalni izlazi i ulazi',[['buzzer','Buzzer on PD2','Zujalica na PD2',S=>exPins(S,[['PD2','out0','Buzzer']])]]],
+ ['Chapter 5 · LCD display','Poglavlje 5 · LCD displej',[['lcd','LCD display, 4-bit bus','LCD displej, 4-bitna sabirnica',S=>exPins(S,LCDP)]]],
+ ['Chapter 6 · EEPROM memory','Poglavlje 6 · EEPROM memorija',[['eeprom','Saving values in EEPROM','Spremanje vrijednosti u EEPROM',S=>{exPins(S,LCDP);exOn(S,'eeprom',{});}]]],
+ ['Chapter 7 · Analog-to-digital conversion','Poglavlje 7 · Analogno-digitalna pretvorba',[['adc','Potentiometer and NTC (ADC5, ADC6)','Potenciometar i NTC (ADC5, ADC6)',S=>{exPins(S,LCDP);exOn(S,'adc',{ch:[5,6]});}]]],
+ ['Chapter 8 · Timers and counters','Poglavlje 8 · Tajmeri i brojači',[
+  ['t0n','Timer0, normal mode (clk/256)','Tajmer0, normalan način rada (clk/256)',S=>exOn(S,'t0',{goal:'tick',by:'t',every:8.192,unit:'ms',pm:'normal'})],
+  ['t0p','Timer0, Fast PWM on OC0 (PB3)','Tajmer0, Fast PWM na OC0 (PB3)',S=>{exDrop(S,'PB3');exOn(S,'t0',{goal:'pwm',freq:3.90625,funit:'kHz',duty:39.5,pm:'fast'});}],
+  ['t1n','Timer1, normal mode (clk/64)','Tajmer1, normalan način rada (clk/64)',S=>exOn(S,'t1',{goal:'tick',by:'t',every:524.288,unit:'ms',pm:'normal'})]]],
+ ['Chapter 9 · Numeric display','Poglavlje 9 · Numerički displej',[['seg','Four-digit numeric display','Četveroznamenkasti numerički displej',S=>{exDrop(S,'PB7','PB6','PB5','PB4');exPins(S,SEGP);exOn(S,'t0',{goal:'tick',by:'t',every:5,unit:'ms',pm:'ctc'});exOn(S,'adc',{ch:[5]});}]]],
+ ['Chapter 10 · Serial communication','Poglavlje 10 · Serijska komunikacija',[['usart','Serial link to the PC, 19200 baud','Serijska veza s računalom, 19200 baud',S=>{exPins(S,LCDP);exOn(S,'usart',{baud:'19200',tx:1,rx:1});}]]],
+ ['Chapter 11 · External interrupts','Poglavlje 11 · Vanjski prekidi',[['ext','Buttons as external interrupts','Tipkala kao vanjski prekidi',S=>{exDrop(S,'PB2');exOn(S,'ext',{i0:1,i1:1,i2:1});}]]],
+ ['Chapter 12 · Sensors and actuators','Poglavlje 12 · Senzori i aktuatori',[
+  ['relay','Relay through a transistor (PA3)','Relej preko tranzistora (PA3)',S=>exPins(S,[['PA3','out0','Relay']])],
+  ['lm35','LM35 temperature sensor (ADC5)','Temperaturni senzor LM35 (ADC5)',S=>{exPins(S,LCDP);exOn(S,'adc',{ch:[5]});}]]]];
+const EXOPTS=EX.map(g=>({g:g[0],o:g[2].map(i=>[i[0],i[1]])}));
+for(const g of EX){HR[g[0]]=g[1];for(const i of g[2])HR[i[1]]=i[2];}
+for(const [k,v] of Object.entries({'Book exercises':'Vježbe iz knjige','Red LED':'Crvena LED','Yellow LED':'Žuta LED','Green LED':'Zelena LED','White LED':'Bijela LED',
+ 'Button 3':'Tipkalo 3','Button 2':'Tipkalo 2','Button 1':'Tipkalo 1','Button 0':'Tipkalo 0','Buzzer':'Zujalica','Relay':'Relej',
+ 'Reset: back to the starting setup from the book':'Reset: povratak na početne postavke iz knjige',
+ 'Back to the starting setup from the book. Undo brings your setup back.':'Povratak na početne postavke iz knjige. Poništi vraća tvoje postavke.',
+ 'Loaded. Undo brings your setup back.':'Učitano. Poništi vraća tvoje postavke.'}))if(!HR[k])HR[k]=v;
 
-let S=blank(),B={},CL={},CODE=[],hist=[],fut=[],pend=null,popPin=null;
+let S=bookStart(),B={},CL={},CODE=[],hist=[],fut=[],pend=null,popPin=null;
 const snap=()=>{hist.push(JSON.stringify(S));if(hist.length>150)hist.shift();fut=[];};
 const active=p=>!!(p.fixed||S.p[p.id].on);
 
@@ -1530,8 +1594,8 @@ function drawChip(){const svg=$('#chip'),pk=pkgOf(),name=PKGS.find(x=>x[0]===pk)
   try{svg.querySelectorAll('text.lb[transform]').forEach(el=>{let s=el.textContent;
    while(el.getComputedTextLength()>MY-61&&s.length>4){s=s.slice(0,-2)+'…';el.textContent=s;}});}catch(e){}}
  /* the package buttons are built once and then only updated, so their highlight survives every redraw */
- const ct=$('#ctop');if(!ct.firstChild)ct.innerHTML=`<div class="seg" role="group" aria-label="Package">${PKGS.map(([k,n])=>`<button type="button" data-k="pkg" data-v="${k}">${n}</button>`).join('')}</div>`;
- ct.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===pk)));
+ const ct=$('#ctop');if(!ct.firstChild)ct.innerHTML=`<div class="seg" role="group" aria-label="Package">${PKGS.map(([k,n])=>`<button type="button" data-k="pkg" data-v="${k}">${n}</button>`).join('')}</div><button type="button" class="ddb exb" data-ex aria-haspopup="listbox" aria-expanded="false">Book exercises</button>`;
+ ct.querySelectorAll('[data-k="pkg"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===pk)));
  $('#cfoot').innerHTML=`<span class="k"><i style="background:${HW.ok}"></i>Assigned</span><span class="k"><i style="background:${HW.fixed}"></i>Fixed</span><span class="k"><i style="background:${HW.bad}"></i>Conflict</span>`;}
 function fieldHTML(f,s){const id='f-'+f.k,v=s[f.k];
  if(f.t==='txt')return '';
@@ -1806,7 +1870,10 @@ const remember=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 /* like the Hardware/Code toggle, both flip on any click */
 $('.langsw').addEventListener('click',e=>{e.stopPropagation();LANG=LANG==='hr'?'en':'hr';remember('atmega16-lang',LANG);document.documentElement.lang=LANG;closeDD();closePop();hideTip();render();});
 $('.themesw').addEventListener('click',e=>{e.stopPropagation();const d=document.documentElement,dark=d.dataset.theme!=='dark';if(dark)d.dataset.theme='dark';else delete d.dataset.theme;remember('atmega16-theme',dark?'dark':'light');closeDD();drawPrefs();placeThumbs();});
-$('#reset').onclick=()=>{snap();S=blank();lastHw='pin';closePop();render();page.scrollTop=0;scrollTo(0,0);toast('Reset to a blank chip. Undo brings it back.');};
+$('#reset').onclick=()=>{snap();S=bookStart();lastHw='pin';closePop();render();page.scrollTop=0;scrollTo(0,0);toast('Back to the starting setup from the book. Undo brings your setup back.');};
+function loadEx(id){let it=null;for(const g of EX)for(const i of g[2])if(i[0]===id)it=i;if(!it)return;
+ snap();S=id==='blank'?blank():bookStart();if(it[3])it[3](S);lastHw='pin';closePop();render();toast('Loaded. Undo brings your setup back.');}
+page.addEventListener('click',e=>{const b=e.target.closest('#ctop [data-ex]');if(b)openDD(b,EXOPTS,'',loadEx);});
 
 $('#issues').onclick=()=>{const p=PER.find(p=>B[p.id].warn.length);if(p){openTab(p.id,false);go(p.id);}};
 addEventListener('resize',closePop);
