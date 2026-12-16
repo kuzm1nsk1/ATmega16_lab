@@ -9,7 +9,7 @@
 <meta name="claude:search" content="ATmega16 Lab: a teaching tool for register programming on the ATmega16. Interactive pinout, peripheral settings, register bits and generated C code, in English or Croatian, light or dark.">
 
 <style>
-:root{color-scheme:light;
+:root{color-scheme:light;scrollbar-color:rgba(60,60,67,.32) transparent;
 --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
 --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
 /* ambient backdrop */
@@ -101,6 +101,10 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:calc(var(--top
  background:linear-gradient(180deg,color-mix(in srgb,var(--base) 70%,transparent) 0%,color-mix(in srgb,var(--base) 35%,transparent) 60%,transparent 100%);
  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent)}
 .pinv{display:grid;grid-template-columns:270px minmax(0,1fr);gap:14px;padding:0 12px 12px;height:100%}
+.pinv.sc{height:auto;align-items:start}
+.pinv.sc #side{position:sticky;top:0;max-height:calc(100vh - var(--toph) - 12px)}
+.pinv.sc .pp{max-width:none;width:100%;margin:0;padding:0 4px 140px}
+.row.sel{background:var(--card2)}.row.sel .nm span{font-weight:600}
 #side{border-radius:var(--r);overflow:auto;padding:6px 8px 18px;scrollbar-width:thin}
 #side h3{font-size:12px;font-weight:600;color:var(--mute);margin:16px 10px 4px;letter-spacing:0}
 .row{display:flex;align-items:center;gap:6px;border-radius:14px;padding-right:8px;transition:background .15s}
@@ -222,8 +226,12 @@ section.out h3 .btn{margin-left:auto;min-height:30px;font-size:13px;letter-spaci
 .rh em{font-style:normal;font-size:11.5px;font-weight:500;color:var(--mute);background:var(--card2);border-radius:980px;padding:1px 9px;margin-left:auto;box-shadow:inset 0 0 0 .5px var(--edge)}
 .rh .nb{font-size:11.5px;font-weight:500;color:var(--mute);background:var(--fill);border-radius:980px;padding:1px 9px}
 .rd{margin:2px 0 8px;font-size:13px;color:var(--mute)}
-.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;max-width:640px}
-.bits.w16{grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+.bits{--lw:80px;display:grid;grid-template-columns:var(--lw) repeat(8,minmax(0,1fr));gap:4px;max-width:720px}
+.bits.w16{grid-template-columns:var(--lw) repeat(16,minmax(0,1fr));gap:3px}
+.bits .rl{font-style:normal;font-size:11px;color:var(--mute);align-self:center;white-space:nowrap}.bits .rl .ls{display:none}
+.bits .bn,.bits .bm{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--mute);text-align:center;align-self:center;line-height:1.2}
+.bits .bm{font-size:11.5px;color:var(--ink);opacity:.8}.w16 .bn,.w16 .bm{font-size:9.5px}
+@media (max-width:760px){.bits{--lw:38px}.bits .rl .lf{display:none}.bits .rl .ls{display:inline}}
 .bit{border:0;background:var(--card2);border-radius:10px;padding:5px 0;text-align:center;line-height:1.15;min-height:46px;transition:transform .2s cubic-bezier(.3,1.5,.5,1),background .15s}
 .bit:hover{background:var(--glass2)}.bit:active{transform:scale(.94)}
 .bit small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden}
@@ -280,6 +288,7 @@ section.out h3 .btn{margin-left:auto;min-height:30px;font-size:13px;letter-spaci
  #page{position:static;overflow:visible;padding-top:0}
  body::after{height:64px}
  .pinv{grid-template-columns:minmax(0,1fr);height:auto;padding:0 8px 12px}
+ .pinv.sc #side{position:static;max-height:none}.pinv.sc .pp{order:-1;padding-top:12px}
  #side{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0 6px;padding:4px 8px 12px}
  #side section{display:contents}#side h3{grid-column:1/-1;margin:12px 6px 2px}
  .canvas{min-height:520px;order:-1}#chip{height:auto}
@@ -345,7 +354,7 @@ select.in,.num input,.gr input,.gr select,#pop input,.ddb{border-radius:12px;min
  .langsw button{width:36px}.themesw button{width:34px}.viewsw button{min-width:76px}}
 
 /* ---------- Dark mode: same glass, green accent and shapes on black ---------- */
-:root[data-theme=dark]{color-scheme:dark;
+:root[data-theme=dark]{color-scheme:dark;scrollbar-color:rgba(255,255,255,.32) transparent;
 --base:#000000;--glass:rgba(44,44,46,.62);--glass2:rgba(62,62,66,.88);
 --spec:rgba(255,255,255,.04);--hi:rgba(255,255,255,.07);--rim1:rgba(255,255,255,.2);--rim2:rgba(255,255,255,.04);
 --edge:rgba(255,255,255,.12);--shadow:rgba(0,0,0,.55);--card2:rgba(72,72,74,.45);--well:rgba(118,118,128,.24);
@@ -374,7 +383,7 @@ select.in,.num input,.gr input,.gr select,#pop input,.ddb{border-radius:12px;min
  <div class="modesw themesw" role="group" aria-label="Theme"><button type="button" data-theme-v="light" title="Light mode" aria-label="Light mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-theme-v="dark" title="Dark mode" aria-label="Dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button></div>
  <div class="modesw viewsw" role="group" aria-label="View"><button type="button" data-hw="hw" title="Pinout and peripheral settings">Hardware</button><button type="button" data-hw="code" title="The generated main.c">Code</button></div>
 </header>
-<div id="tabs" role="tablist" aria-label="Views"></div>
+
 <div id="page"></div>
 <div id="pop" hidden role="dialog" aria-label="Pin function"></div>
 <div id="toast" hidden role="status"></div>
@@ -1341,7 +1350,7 @@ const EX=[
   ['lm35','LM35 temperature sensor (ADC5)','Temperaturni senzor LM35 (ADC5)',S=>{exPins(S,LCDP);exOn(S,'adc',{ch:[5]});}]]]];
 const EXOPTS=EX.map(g=>({g:g[0],o:g[2].map(i=>[i[0],i[1]])}));
 for(const g of EX){HR[g[0]]=g[1];for(const i of g[2])HR[i[1]]=i[2];}
-for(const [k,v] of Object.entries({'Book exercises':'Vježbe iz knjige','Red LED':'Crvena LED','Yellow LED':'Žuta LED','Green LED':'Zelena LED','White LED':'Bijela LED',
+for(const [k,v] of Object.entries({'Read/Write':'Čitanje/pisanje','Initial value':'Početna vrijednost','Init':'Poč.','Bit':'Bit','Book exercises':'Vježbe iz knjige','Red LED':'Crvena LED','Yellow LED':'Žuta LED','Green LED':'Zelena LED','White LED':'Bijela LED',
  'Button 3':'Tipkalo 3','Button 2':'Tipkalo 2','Button 1':'Tipkalo 1','Button 0':'Tipkalo 0','Buzzer':'Zujalica','Relay':'Relej',
  'Reset: back to the starting setup from the book':'Reset: povratak na početne postavke iz knjige',
  'Back to the starting setup from the book. Undo brings your setup back.':'Povratak na početne postavke iz knjige. Poništi vraća tvoje postavke.',
@@ -1505,15 +1514,9 @@ const page=$('#page');
 const isOn=p=>active(p)&&!(p.id==='gpio'&&!Object.keys(S.p.gpio.pins).length)&&!(p.id==='jtag'&&S.p.jtag.st!=='on');
 const PFX={t0:'TIMER0_',t1:'TIMER1_',t2:'TIMER2_',usart:'USART_',spi:'SPI_',twi:'TWI_',jtag:'JTAG_',ac:'AC_'};
 const plabel=c=>(PFX[c.pid]||'')+c.fn;
-/* tabs follow the switches: one tab per peripheral that is on (GPIO once a pin is set);
-   a peripheral that is off only shows a tab while you are looking at its page */
-function tabIds(){const ids=['pin','clock',...PER.filter(p=>p.id!=='clock'&&p.id!=='jtag'&&isOn(p)).map(p=>p.id)];if(PM[S.view]&&!ids.includes(S.view))ids.push(S.view);return ids;}
-function drawTabs(){const ids=tabIds();
- const stop=ids.includes(S.view)?S.view:ids[0];   /* one tab stop; arrow keys do the rest */
- $('#tabs').innerHTML=ids.map(id=>{const p=PM[id],fix=!p||id==='clock',name=id==='pin'?'Pinout':id==='code'?'main.c':p.name;
-  return `<div class="tab${S.view===id?' sel':''}"><button role="tab" data-view="${id}" tabindex="${id===stop?0:-1}" aria-selected="${S.view===id}">${esc(name)}${p&&B[id].warn.length?'<i class="iss" title="Needs attention"></i>':''}</button></div>`;}).join('');}
-function drawSide(){$('#side').innerHTML=Object.entries(GROUPS).map(([g,gl])=>`<section><h3>${gl}</h3>${PER.filter(p=>p.grp===g).map(p=>{const on=isOn(p),iss=B[p.id].warn.length;
- return `<div class="row${on?' on':''}" data-hov="${p.id}"><button class="nm" data-open="${p.id}" title="Open the ${esc(p.name)} tab"><span>${esc(p.name)}</span>${iss?'<i class="iss" title="Needs attention"></i>':''}</button>${p.fixed?'':`<input type="checkbox" class="sw" data-on="${p.id}" ${S.p[p.id].on?'checked':''} aria-label="Turn ${esc(p.name)} on or off">`}</div>`}).join('')}</section>`).join('');}
+/* the sidebar is the only navigation: the pinout first, then every peripheral with its own switch */
+function drawSide(){$('#side').innerHTML=`<section><div class="row${S.view==='pin'?' sel':''}"><button class="nm" data-open="pin" title="Open the Pinout tab"><span>Pinout</span></button></div></section>`+Object.entries(GROUPS).map(([g,gl])=>`<section><h3>${gl}</h3>${PER.filter(p=>p.grp===g).map(p=>{const on=isOn(p),iss=B[p.id].warn.length;
+ return `<div class="row${on?' on':''}${S.view===p.id?' sel':''}" data-hov="${p.id}"><button class="nm" data-open="${p.id}" title="Open the ${esc(p.name)} tab"><span>${esc(p.name)}</span>${iss?'<i class="iss" title="Needs attention"></i>':''}</button>${p.fixed?'':`<input type="checkbox" class="sw" data-on="${p.id}" ${S.p[p.id].on?'checked':''} aria-label="Turn ${esc(p.name)} on or off">`}</div>`}).join('')}</section>`).join('');}
 /* CubeMX-style package drawing: flat fills, square corners, fixed colours in every theme */
 const HW={body:'#55585d',bodyLn:'#3c3e42',notch:'#46494d',pin:'#d2d4d6',pinLn:'#808387',ok:'#34c759',fixed:'#f7c9c5',spec:'#cfc777',bad:'#f29a38',txt:'#000000',num:'#c4c6c9'};
 /* One fixed frame for the chip drawing, so it never changes size when switches are toggled.
@@ -1620,26 +1623,39 @@ function gpioForm(s){const P=s.port||'B';
 let lastView=null;
 function drawPage(){const v=S.view,same=v===lastView;lastView=v;
  if(v==='pin'&&same&&$('#side')&&$('#chip')){drawSide();drawChip();return;}
- const st=same?page.scrollTop:0,wy=same?scrollY:null;drawPage2(v);if(same){page.scrollTop=st;if(wy!=null&&scrollY!==wy)scrollTo(0,wy);}}
+ const sd=$('#side'),sst=sd?sd.scrollTop:0;
+ const st=same?page.scrollTop:0,wy=same?scrollY:null;drawPage2(v);if(same){page.scrollTop=st;if(wy!=null&&scrollY!==wy)scrollTo(0,wy);}
+ const sd2=$('#side');if(sd2&&sst)sd2.scrollTop=sst;}
 function drawPage2(v){
  if(v==='pin'){page.innerHTML=`<div class="pinv"><nav id="side" aria-label="Peripherals"></nav><div class="canvas"><div class="ctop" id="ctop"></div><svg id="chip" viewBox="0 0 760 590" role="img" aria-label="ATmega16 pinout"></svg><div class="cfoot" id="cfoot"></div></div></div>`;drawSide();drawChip();}
  else if(v==='code'){page.innerHTML=`<div class="codep"><div class="cbar"><div><b>main.c</b><span id="cinfo"></span></div><button class="btn" data-copy="all">Copy main.c</button></div><pre id="code"></pre></div>`;drawCode();}
- else{page.innerHTML=`<div class="pp"><div id="ihead"></div><div id="iwarn"></div><div id="ibody"></div></div>`;drawPer();}}
+ else{page.innerHTML=`<div class="pinv sc"><nav id="side" aria-label="Peripherals"></nav><div class="pp"><div id="ihead"></div><div id="iwarn"></div><div id="ibody"></div></div></div>`;drawSide();drawPer();}}
 function drawHeadP(){const p=PM[S.view],on=active(p),mine=Object.entries(CL).flatMap(([pin,c])=>c.filter(x=>x.pid===p.id).map(x=>[pin,x.fn]));
- $('#ihead').innerHTML=`<div class="ph"><h1>${esc(p.name)}</h1>${p.fixed?'':`<input type="checkbox" class="sw" data-on="${p.id}" ${on?'checked':''} aria-label="Turn ${esc(p.name)} on or off">`}</div>${infoHTML(p)}<div class="pins">${on?mine.map(([pin,fn])=>`<span><b>${esc(pin)}</b> ${esc(fn)}</span>`).join(''):''}</div>`;
+ $('#ihead').innerHTML=`<div class="ph"><h1>${esc(p.name)}</h1></div>${infoHTML(p)}<div class="pins">${on?mine.map(([pin,fn])=>`<span><b>${esc(pin)}</b> ${esc(fn)}</span>`).join(''):''}</div>`;
  $('#iwarn').innerHTML=B[p.id].warn.map(w=>`<p class="warn">${esc(w)}</p>`).join('');}
 let DDOPTS={};
 function drawPer(){const p=PM[S.view],s=S.p[p.id];DDOPTS={};closeDD();drawHeadP();
  /* when off, the same page is shown dimmed (registers at reset): the switch is the only way to turn it on, and nothing moves */
  $('#ibody').innerHTML=`<div class="cols${active(p)?'':' dim'}"><div><h3 class="sh">Settings</h3><div id="iform">${p.custom?gpioForm(s):formFields(p,s).map(f=>fieldHTML(f,s)).join('')}</div><div id="ires"></div></div><div id="iout"></div></div>`;
  drawOut();}
+/* datasheet rows under every register: access type (R, W, R/W) and the value after reset */
+const RWX={TWCR:{TWWC:'R'},SPSR:{SPIF:'R',WCOL:'R'},ASSR:{TCN2UB:'R',OCR2UB:'R',TCR2UB:'R'},UCSRA:{RXC:'R',UDRE:'R',FE:'R',DOR:'R',PE:'R'},UCSRB:{RXB8:'R'},ACSR:{ACO:'R'},
+ TWSR:{TWS7:'R',TWS6:'R',TWS5:'R',TWS4:'R',TWS3:'R'},TCCR0:{FOC0:'W'},TCCR2:{FOC2:'W'},TCCR1A:{FOC1A:'W',FOC1B:'W'}};
+function bitRW(rn,r,i,bit){if(/^PIN[A-D]$/.test(rn)||rn==='ADC')return 'R';if(rn==='EEAR'&&bit>8)return 'R';
+ if(r.b){const nm=r.b[i];return nm?((RWX[rn]||{})[nm]||'R/W'):'R';}return 'R/W';}
+function bitInit(rn,r,i,bit){const nm=r.b?r.b[i]:'';
+ if(/^PIN[A-D]$/.test(rn)||(rn==='ACSR'&&nm==='ACO'))return 'N/A';
+ if(rn==='MCUCSR'&&/^(JTRF|WDRF|BORF|EXTRF|PORF)$/.test(nm))return '*';
+ if((rn==='EECR'&&nm==='EEWE')||(rn==='EEAR'&&bit<=8)||rn==='SPDR')return 'X';
+ return String(((r.r||0)>>bit)&1);}
 function regHTML(e){const r=R[e.r],w=r.w,nb=r.b?8:w;
  let cells='';for(let i=0;i<nb;i++){const bit=nb-1-i,name=r.b?r.b[i]:'',val=(e.v>>bit)&1,own=(e.own>>bit)&1,key=e.r+'.'+i;
   const cls=['bit'];if(r.b&&!name)cls.push('rs');else if(!own)cls.push('na');if(val&&own&&!e.rt)cls.push('one');if(own&&!e.rt&&!e.fuse&&!(r.b&&!name)&&DEC[S.view])cls.push('ed');
   cells+=`<button type="button" class="${cls.join(' ')}" data-bit="${key}"><small>${name||(r.b?'—':nb===8?`<i class="rn">${e.r}</i>[${bit}]`:bit)}</small><span>${e.rt?'·':val}</span></button>`;}
-
+ let nums='',rws='',ini='';for(let i=0;i<nb;i++){const bit=nb-1-i;nums+=`<i class="bn">${bit}</i>`;rws+=`<i class="bm">${bitRW(e.r,r,i,bit)}</i>`;ini+=`<i class="bm">${bitInit(e.r,r,i,bit)}</i>`;}
+ const lab=(f,s)=>`<i class="rl"><span class="lf">${f}</span><span class="ls">${s}</span></i>`;
  const val=e.rt?'set at run time':w===16?String(e.v):'';
- return `<div class="reg"><div class="rh"><button type="button" class="rname" data-regi="${e.r}" aria-label="About ${e.r}">${e.r}</button>${val?`<span class="hx">${val}</span>`:''}</div><div class="bits${nb===16?' w16':''}">${cells}</div></div>`;}
+ return `<div class="reg"><div class="rh"><button type="button" class="rname" data-regi="${e.r}" aria-label="About ${e.r}">${e.r}</button>${val?`<span class="hx">${val}</span>`:''}</div><div class="bits${nb===16?' w16':''}">${lab('Bit','Bit')}${nums}<i class="rl"></i>${cells}</div></div>`;}
 
 function drawOut(){const p=PM[S.view],o=B[p.id];if(!$('#iout'))return;
  const code=CODE.filter(x=>x[1]===p.id&&x[2]!=='call').map(x=>x[0]);while(code.length&&!code[0])code.shift();
@@ -1668,13 +1684,13 @@ function placeSegThumbs(prev={}){document.querySelectorAll('.seg,#tabs').forEach
   if(cur){if(cur.join()!==now.join())set(now);return;}          /* thumb already on screen: just slide */
   g.classList.add('noanim');set(old||now);getComputedStyle(g,pe).transform;g.classList.remove('noanim');
   if(old){getComputedStyle(g,pe).transition;set(now);}});}
-function render(){const pv=snapThumbs();compute();CODE=gen();drawTabs();drawPage();drawHead();if(popPin)drawPop();placeSegThumbs(pv);}
-function lite(){const pv=snapThumbs();compute();CODE=gen();drawTabs();setTimeout(()=>placeSegThumbs(pv));
- if(S.view==='pin'){drawSide();drawChip();}else if(S.view==='code')drawCode();else{drawHeadP();drawOut();}
+function render(){const pv=snapThumbs();compute();CODE=gen();drawPage();drawHead();if(popPin)drawPop();placeSegThumbs(pv);}
+function lite(){const pv=snapThumbs();compute();CODE=gen();setTimeout(()=>placeSegThumbs(pv));
+ if(S.view==='pin'){drawSide();drawChip();}else if(S.view==='code')drawCode();else{drawSide();drawHeadP();drawOut();}
  drawHead();}
 function openTab(id,go){if(go)S.view=id;}
 let lastHw='pin';
-function go(view){closePop();if(view!=='code')lastHw=view;S.view=view;render();page.scrollTop=0;if(matchMedia('(max-width:760px)').matches&&scrollY>TABS.offsetTop)scrollTo(0,TABS.offsetTop-8);}
+function go(view){closePop();if(view!=='code')lastHw=view;S.view=view;render();page.scrollTop=0;if(matchMedia('(max-width:760px)').matches)scrollTo(0,0);}
 
 /* ---------- Pin pop-over ---------- */
 const pop=$('#pop');
@@ -1685,10 +1701,7 @@ function drawPop(){const pin=popPin,c=CL[pin]||[],g=S.p.gpio.pins[pin],isIO=pin[
  pop.innerHTML=`<div class="ph2"><b>${pin}</b><span>pin ${pinNo(pin)}</span><button class="x" data-close aria-label="Close">×</button></div><p class="now${c.length>1?' bad':''}">${c.length>1?'Conflict: ':'Now: '}${esc(now)}</p>
  ${isIO?`<h4>Digital I/O</h4><div class="pg">${GM.map(([a,b])=>`<button type="button" data-gm="${a}" aria-pressed="${(g?g.m:'')===a}">${b}</button>`).join('')}</div>${g?`<input type="text" data-plabel placeholder="Label, e.g. LED" value="${esc(g.label||'')}" maxlength="14" aria-label="Pin label" style="margin-top:8px">`:''}`:''}
  ${alts.length?`<h4>Peripheral function</h4>${alts.map(a=>{const act=c.some(x=>x.pid===a[1]&&x.fn===a[0]);return `<button type="button" class="alt" data-alt="${a[3]}" aria-pressed="${act}"><b>${a[0]}</b><span>${esc(a[2])}</span></button>`}).join('')}`:''}`;}
-/* arrow keys move along the tab bar */
-$('#tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;const ids=tabIds(),at=e.target.closest('[data-view]');if(!at)return;
- const i=ids.indexOf(at.dataset.view),n=e.key==='Home'?0:e.key==='End'?ids.length-1:(i+(e.key==='ArrowRight'?1:-1)+ids.length)%ids.length,id=ids[n];
- e.preventDefault();go(id);const b=$(`#tabs [data-view="${id}"]`);if(b)b.focus();});
+
 function openPop(pin,el){if(!(ALT[pin]||(pin[0]==='P'&&pin.length===3))){if(POWSEL[pin]){openTab(POWSEL[pin],true);go(POWSEL[pin]);}return;}
  popPin=pin;drawPop();pop.hidden=false;localize(pop);const r=el.getBoundingClientRect(),W=pop.offsetWidth,H=pop.offsetHeight;
  const left=LEFT.includes(pin);let x=left?r.left+r.width-W+20:r.left-20,yy=r.bottom+4;
@@ -1886,9 +1899,9 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.
 syncSimple();
 
 /* ---------- Liquid glass: floating bars + edge refraction ---------- */
-const HDR=$('header'),TABS=$('#tabs'),LENSDEFS=$('#lensdefs');
+const HDR=$('header'),LENSDEFS=$('#lensdefs');
 const LENSOK=(navigator.userAgentData&&navigator.userAgentData.brands?navigator.userAgentData.brands.some(b=>/Chromium/.test(b.brand)):/\bChrome\/\d+/.test(navigator.userAgent))&&!matchMedia('(prefers-reduced-transparency: reduce)').matches;
-function place(){placeThumbs();placeSegThumbs();const t=HDR.getBoundingClientRect().bottom+8;TABS.style.top=t+'px';document.documentElement.style.setProperty('--toph',Math.ceil(t+TABS.offsetHeight+14)+'px');}
+function place(){placeThumbs();placeSegThumbs();const t=HDR.getBoundingClientRect().bottom+8;document.documentElement.style.setProperty('--toph',Math.ceil(t+4)+'px');}
 /* displacement map for a rounded rectangle: pixels near the rim sample from further inside, like light bending through a glass edge */
 function lensMap(W,H,r,bezel){const k=.5,w=Math.max(2,Math.round(W*k)),h=Math.max(2,Math.round(H*k)),cv=document.createElement('canvas');cv.width=w;cv.height=h;
  const cx=cv.getContext('2d'),img=cx.createImageData(w,h),D=img.data,R=Math.min(r,W/2,H/2)*k,bz=bezel*k,hw=w/2,hh=h/2;
@@ -1897,7 +1910,7 @@ function lensMap(W,H,r,bezel){const k=.5,w=Math.max(2,Math.round(W*k)),h=Math.ma
   nx*=px<0?-1:1;ny*=py<0?-1:1;const dist=-sd;let m=0;if(dist>=0&&dist<bz){const t=1-dist/bz;m=t*t*(3-2*t);}
   const o=(j*w+i)*4;D[o]=128-nx*m*127;D[o+1]=128-ny*m*127;D[o+2]=128;D[o+3]=255;}
  cx.putImageData(img,0,0);return cv.toDataURL();}
-const LENS={header:['lz-h',14,180,14,62],'#tabs':['lz-t',12,180,14,56],'#pop':['lz-p',20,190,18,60],'#toast':['lz-o',16,180,14,48]};
+const LENS={header:['lz-h',14,180,14,62],'#pop':['lz-p',20,190,18,60],'#toast':['lz-o',16,180,14,48]};
 function lensFor(el){if(!LENSOK)return;const key=el.id?'#'+el.id:el.tagName.toLowerCase(),c=LENS[key];if(!c)return;const W=el.offsetWidth,H=el.offsetHeight;if(!W||!H)return;
  const [id,blur,sat,bezel,scale]=c,NS='http://www.w3.org/2000/svg';let f=document.getElementById(id);
  if(!f){f=document.createElementNS(NS,'filter');f.id=id;f.setAttribute('color-interpolation-filters','sRGB');
@@ -1907,7 +1920,7 @@ function lensFor(el){if(!LENSOK)return;const key=el.id?'#'+el.id:el.tagName.toLo
  im.setAttribute('href',lensMap(W,H,r,bezel));im.setAttribute('width',W);im.setAttribute('height',H);f.lastChild.setAttribute('scale',scale);
  el.style.backdropFilter=`url(#${id}) blur(${blur}px) saturate(${sat}%)`;}
 const RO=new ResizeObserver(es=>{place();for(const e of es)lensFor(e.target);});
-[HDR,TABS,pop,$('#toast')].forEach(el=>RO.observe(el));
+[HDR,pop,$('#toast')].forEach(el=>RO.observe(el));
 addEventListener('resize',place);place();
 render();
 }
