@@ -210,6 +210,8 @@ section.out h3{font-size:21px;font-weight:700;margin:0 0 12px;display:flex;align
 section.out h3 .btn{margin-left:auto;min-height:30px;font-size:13px;letter-spacing:0}
 .auto{margin:0}.auto div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;border-bottom:.5px solid var(--line)}
 .auto dt{color:var(--mute);font-size:13.5px}.auto dd{margin:0;font-weight:500;font-size:13.5px;text-align:right}
+.met.m3{grid-template-columns:repeat(3,minmax(0,1fr))}.met .pad{display:none}.met .wide{grid-column:1/-1}
+@media(max-width:560px){.met.m3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .met{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
 .met div{background:var(--card2);border-radius:14px;padding:10px 13px;box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 .5px var(--edge)}
 .met dt{font-size:12px;color:var(--mute);font-weight:500}
@@ -383,6 +385,7 @@ select.in,.num input,.gr input,.gr select,#pop input,.ddb{border-radius:12px;min
  <div class="modesw themesw" role="group" aria-label="Theme"><button type="button" data-theme-v="light" title="Light mode" aria-label="Light mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-theme-v="dark" title="Dark mode" aria-label="Dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button></div>
  <div class="modesw viewsw" role="group" aria-label="View"><button type="button" data-hw="hw" title="Pinout and peripheral settings">Hardware</button><button type="button" data-hw="code" title="The generated main.c">Code</button></div>
 </header>
+<div id="tabs" role="tablist" aria-label="Views"></div>
 
 <div id="page"></div>
 <div id="pop" hidden role="dialog" aria-label="Pin function"></div>
@@ -560,6 +563,9 @@ const HRP=[
  ['An 8-bit timer cannot make {0} at this clock; the closest is {1}. Use Timer1 for an exact PWM frequency.','8-bitni timer ne može dati {0} uz ovaj takt; najbliže je {1}. Za točnu PWM frekvenciju koristi Timer1.'],
  ['Normal mode cannot make {0}; the closest is {1}. Use CTC for an exact time.','Normal način ne može dati {0}; najbliže je {1}. Za točno vrijeme koristi CTC.'],
  ['Normal mode cannot make {0}; the closest is {1}. Use CTC for an exact frequency.','Normal način ne može dati {0}; najbliže je {1}. Za točnu frekvenciju koristi CTC.'],
+ ['time × clock ÷ prescaler = {0}','vrijeme × takt ÷ prescaler = {0}'],
+ ['clock ÷ (prescaler × frequency) = {0}','takt ÷ (prescaler × frekvencija) = {0}'],
+ ['clock ÷ (prescaler × 2 × frequency) = {0}','takt ÷ (prescaler × 2 × frekvencija) = {0}'],
  ['A 50 % square wave on OC{0} ({1}). The pin toggles on every match.','Pravokutni signal 50 % na OC{0} ({1}). Pin se prebacuje pri svakom matchu.'],
  ['In CTC mode TCNT{0} restarts at OCR{1} and never reaches 255, so the overflow interrupt will not fire. Use the compare match interrupt.','U CTC načinu TCNT{0} se vraća na OCR{1} i nikad ne dolazi do 255, pa se overflow prekid neće dogoditi. Koristi compare match prekid.'],
  ['OCR1A ({0}) is above TOP ({1}): compare A never happens.','OCR1A ({0}) je iznad TOP-a ({1}): compare A se nikad ne događa.'],['OCR1B ({0}) is above TOP ({1}): compare B never happens.','OCR1B ({0}) je iznad TOP-a ({1}): compare B se nikad ne događa.'],
@@ -862,7 +868,8 @@ function t8(n){const T2=n==='2',D=T2?D2:D0,pin=T2?'PD7':'PB3',P=pin[1],ddb='DD'+
   if(s.cmp)o.isr(`TIMER${n}_COMP_vect`,[['',`compare match${ev}`],toggleHint(S)]);
   if(s.ovf){const rl=TV>0?[[`TCNT${n} = ${TV};`,`start value again: ${256-TV} ticks until the next overflow`]]:[];o.isr(`TIMER${n}_OVF_vect`,[...rl,['',`overflow${ev}`],...(m==='normal'&&com===1?[]:[toggleHint(S)])]);}
   o.met.push(['Timer clock',N?fmtHz(F/N):'external']);if(N)o.met.push(['One tick',fmtT(tick)]);
-  if(N){if(m==='normal'){o.met.push(['Overflow every',fmtT(per)],['Overflow rate',fmtHz(1/per)],['TCNT start value',String(TV)]);if(com===1)o.met.push([`Square wave on OC${n}`,fmtHz(1/per/2)]);}
+  if(N){const tp=m==='ctc'?ocr:255,ss=m==='normal'?TV:0,cc=m==='pc'?2*tp:tp-ss+1;o.met.push(['Start value',String(ss)],['End value',String(tp)],['Ticks',m==='pc'?`${cc} = 2 × ${tp}`:`${cc} = ${tp} − ${ss} + 1`]);}
+  if(N){if(m==='normal'){o.met.push(['Overflow every',fmtT(per)],['Overflow rate',fmtHz(1/per)]);if(com===1)o.met.push([`Square wave on OC${n}`,fmtHz(1/per/2)]);}
    else if(m==='ctc'){o.met.push(['Match every',fmtT(per)],['Match rate',fmtHz(1/per)]);if(com===1)o.met.push([`Square wave on OC${n}`,fmtHz(1/per/2)]);}
    else o.met.push(['PWM frequency',fmtHz(1/per)],['Duty cycle',com?pct(dd):'output off']);}
   if(TV>0&&N)o.note.push(HNN);
@@ -1112,7 +1119,8 @@ const PER=[
   if(s.ovf){const rl=P1>0?[[`TCNT1 = ${P1};`,`start value again: ${65536-P1} ticks until the next overflow`]]:[];o.isr('TIMER1_OVF_vect',[...rl,['',`overflow${ev}`]]);}
   if(s.capt)o.isr('TIMER1_CAPT_vect',[['uint16_t stamp = ICR1;','TCNT1 value at the moment of the edge'],['(void)stamp;','use the value here']]);
   o.met.push(['Timer clock',N?fmtHz(F/N):'external'],['TOP',String(top)]);
-  if(N){if(kind==='normal'){o.met.push(['Overflow every',fmtT(per)],['Overflow rate',fmtHz(1/per)],['TCNT start value',String(P1)]);if(ca===1||cb===1)o.met.push(['Square wave',fmtHz(1/per/2)]);}
+  if(N){const pp=kind==='pc'||kind==='pfc',ss=kind==='normal'?P1:0,ee=kind==='normal'?65535:top,cc=pp?2*top:ee-ss+1;o.met.push(['One tick',fmtT(tick)],['Start value',String(ss)],['End value',String(ee)],['Ticks',pp?`${cc} = 2 × ${top}`:`${cc} = ${ee} − ${ss} + 1`]);}
+  if(N){if(kind==='normal'){o.met.push(['Overflow every',fmtT(per)],['Overflow rate',fmtHz(1/per)]);if(ca===1||cb===1)o.met.push(['Square wave',fmtHz(1/per/2)]);}
    else if(kind==='ctc'){o.met.push(['Match every',fmtT(per)],['Match rate',fmtHz(1/per)]);if(ca===1||cb===1)o.met.push(['Square wave',fmtHz(1/per/2)]);}
    else{o.met.push(['PWM frequency',fmtHz(1/per)],['PWM period',fmtT(per)]);if(ca&&ca!==1)o.met.push(['OC1A duty',pct(duty(A,ca))],['OC1A pulse',fmtT(duty(A,ca)*per)]);if(cb)o.met.push(['OC1B duty',pct(duty(Bv,cb))],['OC1B pulse',fmtT(duty(Bv,cb)*per)]);if(ca===1)o.met.push(['Square wave on OC1A',fmtHz(1/per/2)]);}}
   if(kind!=='normal'&&ts!=='A'&&(ca||s.cmpa)&&A>top)o.warn.push(`OCR1A (${A}) is above TOP (${top}): compare A never happens.`);
@@ -1365,7 +1373,7 @@ for(const [k,v] of Object.entries({'Read/Write':'Čitanje/pisanje','Initial valu
  'Reset: back to the starting setup from the book':'Reset: povratak na početne postavke iz knjige',
  'Back to the starting setup from the book. Undo brings your setup back.':'Povratak na početne postavke iz knjige. Poništi vraća tvoje postavke.',
  'Loaded. Undo brings your setup back.':'Učitano. Poništi vraća tvoje postavke.',
- 'TCNT start value':'Početna vrijednost TCNT',
+ 'Equation':'Jednadžba','Counter':'Brojač','Start':'Početak','End':'Kraj','Match':'Podudaranje','Top':'Vrh','Start value':'Početna vrijednost','End value':'Završna vrijednost','Ticks':'Broj taktova','One tick':'Jedan takt',
  [HNT]:'Broji od početne vrijednosti (TCNT) do maksimuma i zatim se prelijeva. Aplikacija bira prescaler i početnu vrijednost pa je moguće gotovo svako vrijeme. Prekid svaki put ponovno postavlja početnu vrijednost.',
  [HNS]:'Pin se promijeni jednom svaki put kad brojač dođe do vrha, pa jedan puni val traje dva prolaza. Aplikacija bira prescaler i početnu vrijednost (TCNT), a prekid je svaki put ponovno postavlja.',
  [HNN]:'Vraćanje početne vrijednosti u prekidu traje nekoliko taktova, pa jako kratka vremena ispadnu malo dulja.'}))if(!HR[k])HR[k]=v;
@@ -1469,11 +1477,16 @@ const TIMERS=new Set(['t0','t1','t2']);
 function timerResult(p,o,s){const m=Object.fromEntries(o.met),D=p.id==='t2'?D2:D0,N=D[+s.cs],out=[];
  const mode=p.id==='t1'?t1i(s).name:(p.id==='t2'&&+s.async?'Watch crystal · ':'')+MODE8[s.mode];
  out.push(['Mode',mode],['Prescaler',N?(p.id==='t2'&&+s.async?'32.768 kHz / ':'clk / ')+N:(p.id==='t1'?'T1 pin':'T0 pin')]);
+ if(m['One tick']!=null)out.push(['One tick',m['One tick']]);
+ out.push(['|']);   /* row break: the Result card shows three values per row */
  const sq=Object.keys(m).find(k=>k.startsWith('Square wave')),actual=m.Actual||m['Closest possible']||(sq&&m[sq])||m['PWM frequency']||m['Match every']||m['Overflow every'];
  /* what you asked for, what the timer really does, and how far apart they are (always shown) */
+ const row=out.length;
  if(m.Target){out.push(['Target',m.Target]);if(actual)out.push(['Actual',actual]);if(m.Error)out.push(['Error',m.Error]);}
  else if(actual)out.push([m['PWM frequency']?'PWM frequency':sq?'Frequency':'Interrupt every',actual]);
- if(m['TCNT start value']!=null)out.push(['TCNT start value',m['TCNT start value']]);
+ if(out.length>row)out.push(['|']);
+ for(const k of ['Start value','End value','Ticks'])if(m[k]!=null)out.push([k,m[k]]);
+ if(m['Start value']!=null)out.push(['|']);
  for(const k of ['Duty cycle','OC1A duty','OC1B duty'])if(m[k]&&m[k]!=='output off')out.push([k==='Duty cycle'?'Duty cycle':k,m[k]]);
  /* which interrupts will fire, and when (the vector name is the one used in main.c) */
  const n=p.id.slice(1),T=`TIMER${n}`,top=n==='1'?65535:255,I=[];
@@ -1481,6 +1494,7 @@ function timerResult(p,o,s){const m=Object.fromEntries(o.met),D=p.id==='t2'?D2:D
  else if(s.cmp)I.push(['Compare match',`${T}_COMP_vect`,`when TCNT${n} = OCR${n}`]);
  if(s.ovf)I.push(['Overflow',`${T}_OVF_vect`,`when TCNT${n} passes ${top}`]);
  if(n==='1'&&s.capt)I.push(['Input capture',`${T}_CAPT_vect`,'on the selected edge at ICP1']);
+ if(out.length&&out[out.length-1][0]!=='|')out.push(['|']);
  for(const i of I)out.push(['Interrupt',i.join('\n')]);   /* one line each: kind, vector, condition */
  return out;}
 function compute(){const AW={},AM={};
@@ -1530,9 +1544,16 @@ const page=$('#page');
 const isOn=p=>active(p)&&!(p.id==='gpio'&&!Object.keys(S.p.gpio.pins).length)&&!(p.id==='jtag'&&S.p.jtag.st!=='on');
 const PFX={t0:'TIMER0_',t1:'TIMER1_',t2:'TIMER2_',usart:'USART_',spi:'SPI_',twi:'TWI_',jtag:'JTAG_',ac:'AC_'};
 const plabel=c=>(PFX[c.pid]||'')+c.fn;
-/* the sidebar is the only navigation: the pinout first, then every peripheral with its own switch */
-function drawSide(){$('#side').innerHTML=`<section><div class="row${S.view==='pin'?' sel':''}"><button class="nm" data-open="pin" title="Open the Pinout tab"><span>Pinout</span></button></div></section>`+Object.entries(GROUPS).map(([g,gl])=>`<section><h3>${gl}</h3>${PER.filter(p=>p.grp===g).map(p=>{const on=isOn(p),iss=B[p.id].warn.length;
- return `<div class="row${on?' on':''}${S.view===p.id?' sel':''}" data-hov="${p.id}"><button class="nm" data-open="${p.id}" title="Open the ${esc(p.name)} tab"><span>${esc(p.name)}</span>${iss?'<i class="iss" title="Needs attention"></i>':''}</button>${p.fixed?'':`<input type="checkbox" class="sw" data-on="${p.id}" ${S.p[p.id].on?'checked':''} aria-label="Turn ${esc(p.name)} on or off">`}</div>`}).join('')}</section>`).join('');}
+/* tabs follow the switches: one tab per peripheral that is on (GPIO once a pin is set);
+   a peripheral that is off only shows a tab while you are looking at its page */
+function tabIds(){const ids=['pin','clock',...PER.filter(p=>p.id!=='clock'&&(p.id==='jtag'||isOn(p))).map(p=>p.id)];if(PM[S.view]&&!ids.includes(S.view))ids.push(S.view);return ids;}
+function drawTabs(){const ids=tabIds();
+ const stop=ids.includes(S.view)?S.view:ids[0];   /* one tab stop; arrow keys do the rest */
+ $('#tabs').innerHTML=ids.map(id=>{const p=PM[id],name=id==='pin'?'Pinout':id==='code'?'main.c':p.name;
+  return `<div class="tab${S.view===id?' sel':''}"><button role="tab" data-view="${id}" tabindex="${id===stop?0:-1}" aria-selected="${S.view===id}">${esc(name)}${p&&B[id].warn.length?'<i class="iss" title="Needs attention"></i>':''}</button></div>`;}).join('');}
+/* the sidebar only shows what is on: each peripheral with its switch (the tabs do the navigating) */
+function drawSide(){$('#side').innerHTML=Object.entries(GROUPS).map(([g,gl])=>`<section><h3>${gl}</h3>${PER.filter(p=>p.grp===g).map(p=>{const on=isOn(p),iss=B[p.id].warn.length;
+ return `<div class="row${on?' on':''}${S.view===p.id?' sel':''}" data-hov="${p.id}"><span class="nm"><span>${esc(p.name)}</span>${iss?'<i class="iss" title="Needs attention"></i>':''}</span>${p.fixed?'':`<input type="checkbox" class="sw" data-on="${p.id}" ${S.p[p.id].on?'checked':''} aria-label="Turn ${esc(p.name)} on or off">`}</div>`}).join('')}</section>`).join('');}
 /* CubeMX-style package drawing: flat fills, square corners, fixed colours in every theme */
 const HW={body:'#55585d',bodyLn:'#3c3e42',notch:'#46494d',pin:'#d2d4d6',pinLn:'#808387',ok:'#34c759',fixed:'#f7c9c5',spec:'#cfc777',bad:'#f29a38',txt:'#000000',num:'#c4c6c9'};
 /* One fixed frame for the chip drawing, so it never changes size when switches are toggled.
@@ -1675,7 +1696,10 @@ function regHTML(e){const r=R[e.r],w=r.w,nb=r.b?8:w;
 
 function drawOut(){const p=PM[S.view],o=B[p.id];if(!$('#iout'))return;
  const code=CODE.filter(x=>x[1]===p.id&&x[2]!=='call').map(x=>x[0]);while(code.length&&!code[0])code.shift();
- $('#ires').innerHTML=(o.met.length?`<section class="out"><h3>Result</h3>${o.met.length?`<dl class="met">${o.met.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:''}</section>`:'');
+ let c3=0;const cells=o.met.map(([a,b])=>{if(a==='|'){const pad='<div class="pad"></div>'.repeat((3-c3%3)%3);c3=0;return pad;}
+  if(a==='Interrupt'){const pad='<div class="pad"></div>'.repeat((3-c3%3)%3);c3=0;return pad+`<div class="wide"><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`;}
+  c3++;return `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`;}).join('');
+ $('#ires').innerHTML=o.met.length?`<section class="out"><h3>Result</h3><dl class="met${TIMERS.has(p.id)?' m3':''}">${cells}</dl></section>`:'';
  let h='';const regs=stableRegs(p,o);
  if(regs.length)h+=`<section class="out"><h3>${p.id==='clock'?'Fuse bytes':'Registers'}</h3>${regs.map(regHTML).join('')}</section>`;
  if(code.length)h+=`<section class="out"><h3>Code<button class="btn" data-copy="snip">Copy</button></h3><pre class="snip">${code.map(hl).join('\n')}</pre></section>`;
@@ -1700,13 +1724,13 @@ function placeSegThumbs(prev={}){document.querySelectorAll('.seg,#tabs').forEach
   if(cur){if(cur.join()!==now.join())set(now);return;}          /* thumb already on screen: just slide */
   g.classList.add('noanim');set(old||now);getComputedStyle(g,pe).transform;g.classList.remove('noanim');
   if(old){getComputedStyle(g,pe).transition;set(now);}});}
-function render(){const pv=snapThumbs();compute();CODE=gen();drawPage();drawHead();if(popPin)drawPop();placeSegThumbs(pv);}
-function lite(){const pv=snapThumbs();compute();CODE=gen();setTimeout(()=>placeSegThumbs(pv));
+function render(){const pv=snapThumbs();compute();CODE=gen();drawTabs();drawPage();drawHead();if(popPin)drawPop();placeSegThumbs(pv);}
+function lite(){const pv=snapThumbs();compute();CODE=gen();drawTabs();setTimeout(()=>placeSegThumbs(pv));
  if(S.view==='pin'){drawSide();drawChip();}else if(S.view==='code')drawCode();else{drawSide();drawHeadP();drawOut();}
  drawHead();}
 function openTab(id,go){if(go)S.view=id;}
 let lastHw='pin';
-function go(view){closePop();if(view!=='code')lastHw=view;S.view=view;render();page.scrollTop=0;if(matchMedia('(max-width:760px)').matches)scrollTo(0,0);}
+function go(view){closePop();if(view!=='code')lastHw=view;S.view=view;render();page.scrollTop=0;if(matchMedia('(max-width:760px)').matches&&scrollY>TABS.offsetTop)scrollTo(0,TABS.offsetTop-8);}
 
 /* ---------- Pin pop-over ---------- */
 const pop=$('#pop');
@@ -1718,6 +1742,10 @@ function drawPop(){const pin=popPin,c=CL[pin]||[],g=S.p.gpio.pins[pin],isIO=pin[
  ${isIO?`<h4>Digital I/O</h4><div class="pg">${GM.map(([a,b])=>`<button type="button" data-gm="${a}" aria-pressed="${(g?g.m:'')===a}">${b}</button>`).join('')}</div>${g?`<input type="text" data-plabel placeholder="Label, e.g. LED" value="${esc(g.label||'')}" maxlength="14" aria-label="Pin label" style="margin-top:8px">`:''}`:''}
  ${alts.length?`<h4>Peripheral function</h4>${alts.map(a=>{const act=c.some(x=>x.pid===a[1]&&x.fn===a[0]);return `<button type="button" class="alt" data-alt="${a[3]}" aria-pressed="${act}"><b>${a[0]}</b><span>${esc(a[2])}</span></button>`}).join('')}`:''}`;}
 
+/* arrow keys move along the tab bar */
+$('#tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;const ids=tabIds(),at=e.target.closest('[data-view]');if(!at)return;
+ const i=ids.indexOf(at.dataset.view),n=e.key==='Home'?0:e.key==='End'?ids.length-1:(i+(e.key==='ArrowRight'?1:-1)+ids.length)%ids.length,id=ids[n];
+ e.preventDefault();go(id);const b=$(`#tabs [data-view="${id}"]`);if(b)b.focus();});
 function openPop(pin,el){if(!(ALT[pin]||(pin[0]==='P'&&pin.length===3))){if(POWSEL[pin]){openTab(POWSEL[pin],true);go(POWSEL[pin]);}return;}
  popPin=pin;drawPop();pop.hidden=false;localize(pop);const r=el.getBoundingClientRect(),W=pop.offsetWidth,H=pop.offsetHeight;
  const left=LEFT.includes(pin);let x=left?r.left+r.width-W+20:r.left-20,yy=r.bottom+4;
@@ -1915,9 +1943,9 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.
 syncSimple();
 
 /* ---------- Liquid glass: floating bars + edge refraction ---------- */
-const HDR=$('header'),LENSDEFS=$('#lensdefs');
+const HDR=$('header'),TABS=$('#tabs'),LENSDEFS=$('#lensdefs');
 const LENSOK=(navigator.userAgentData&&navigator.userAgentData.brands?navigator.userAgentData.brands.some(b=>/Chromium/.test(b.brand)):/\bChrome\/\d+/.test(navigator.userAgent))&&!matchMedia('(prefers-reduced-transparency: reduce)').matches;
-function place(){placeThumbs();placeSegThumbs();const t=HDR.getBoundingClientRect().bottom+8;document.documentElement.style.setProperty('--toph',Math.ceil(t+4)+'px');}
+function place(){placeThumbs();placeSegThumbs();const t=HDR.getBoundingClientRect().bottom+8;TABS.style.top=t+'px';document.documentElement.style.setProperty('--toph',Math.ceil(t+TABS.offsetHeight+14)+'px');}
 /* displacement map for a rounded rectangle: pixels near the rim sample from further inside, like light bending through a glass edge */
 function lensMap(W,H,r,bezel){const k=.5,w=Math.max(2,Math.round(W*k)),h=Math.max(2,Math.round(H*k)),cv=document.createElement('canvas');cv.width=w;cv.height=h;
  const cx=cv.getContext('2d'),img=cx.createImageData(w,h),D=img.data,R=Math.min(r,W/2,H/2)*k,bz=bezel*k,hw=w/2,hh=h/2;
@@ -1926,7 +1954,7 @@ function lensMap(W,H,r,bezel){const k=.5,w=Math.max(2,Math.round(W*k)),h=Math.ma
   nx*=px<0?-1:1;ny*=py<0?-1:1;const dist=-sd;let m=0;if(dist>=0&&dist<bz){const t=1-dist/bz;m=t*t*(3-2*t);}
   const o=(j*w+i)*4;D[o]=128-nx*m*127;D[o+1]=128-ny*m*127;D[o+2]=128;D[o+3]=255;}
  cx.putImageData(img,0,0);return cv.toDataURL();}
-const LENS={header:['lz-h',14,180,14,62],'#pop':['lz-p',20,190,18,60],'#toast':['lz-o',16,180,14,48]};
+const LENS={header:['lz-h',14,180,14,62],'#tabs':['lz-t',12,180,14,56],'#pop':['lz-p',20,190,18,60],'#toast':['lz-o',16,180,14,48]};
 function lensFor(el){if(!LENSOK)return;const key=el.id?'#'+el.id:el.tagName.toLowerCase(),c=LENS[key];if(!c)return;const W=el.offsetWidth,H=el.offsetHeight;if(!W||!H)return;
  const [id,blur,sat,bezel,scale]=c,NS='http://www.w3.org/2000/svg';let f=document.getElementById(id);
  if(!f){f=document.createElementNS(NS,'filter');f.id=id;f.setAttribute('color-interpolation-filters','sRGB');
@@ -1936,7 +1964,7 @@ function lensFor(el){if(!LENSOK)return;const key=el.id?'#'+el.id:el.tagName.toLo
  im.setAttribute('href',lensMap(W,H,r,bezel));im.setAttribute('width',W);im.setAttribute('height',H);f.lastChild.setAttribute('scale',scale);
  el.style.backdropFilter=`url(#${id}) blur(${blur}px) saturate(${sat}%)`;}
 const RO=new ResizeObserver(es=>{place();for(const e of es)lensFor(e.target);});
-[HDR,pop,$('#toast')].forEach(el=>RO.observe(el));
+[HDR,TABS,pop,$('#toast')].forEach(el=>RO.observe(el));
 addEventListener('resize',place);place();
 render();
 }
